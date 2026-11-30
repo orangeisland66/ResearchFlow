@@ -1,0 +1,393 @@
+@font-face {
+  font-family: RF Sans;
+  src: url("/fonts/latin.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: RF CJK;
+  src: url("/fonts/noto-cjk.ttc");
+  font-display: swap;
+}
+.markdown-body {
+  font-family: "RF Sans", "RF CJK", sans-serif;
+  font-size: 13px;
+  line-height: 1.95;
+  color: #4b6257;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+  text-align: left;
+}
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  line-height: 1.6;
+  color: #284d3a;
+  font-weight: 600;
+  scroll-margin-top: 25px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.markdown-body h1 {
+  font-size: 24px;
+  margin: 30px 0 20px;
+}
+.markdown-body h2 {
+  font-size: 18px;
+  margin: 32px 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5ece7;
+}
+.markdown-body h3 {
+  font-size: 15px;
+  margin: 22px 0 12px;
+}
+.markdown-body p {
+  margin: 0 0 15px;
+  line-height: inherit;
+}
+.markdown-body strong {
+  font-weight: 700;
+  color: #2e5740;
+}
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 23px;
+  margin: 12px 0 18px;
+}
+.markdown-body li {
+  margin: 7px 0;
+  line-height: 1.9;
+}
+.markdown-body li::marker {
+  color: #659878;
+}
+.markdown-body blockquote {
+  margin: 20px 0;
+  padding: 13px 18px;
+  border-left: 3px solid #91b99d;
+  background: #f3f8f4;
+  color: #7c9785;
+}
+.markdown-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+.markdown-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 22px 0;
+  font-size: 0.9em;
+  table-layout: fixed;
+  line-height: 1.8;
+}
+.markdown-body thead {
+  display: table-header-group;
+}
+.markdown-body tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.markdown-body th {
+  background: #edf4ef;
+  color: #427252;
+  font-weight: 600;
+  text-align: left;
+}
+.markdown-body th,
+.markdown-body td {
+  padding: 11px 12px;
+  border: 1px solid #dce7de;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.markdown-body tbody tr:nth-child(even) {
+  background: #fafcfb;
+}
+.markdown-body pre {
+  padding: 16px;
+  border: 1px solid #e4ebe5;
+  border-radius: 6px;
+  background: #f5f8f6;
+  color: #52745d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.8;
+  break-inside: avoid;
+}
+.markdown-body code {
+  font-family: ui-monospace, "RF Sans", "RF CJK", monospace;
+  font-size: 0.85em;
+  background: #eff4f0;
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #568066;
+}
+.markdown-body pre code {
+  padding: 0;
+  background: none;
+}
+.markdown-body a {
+  color: #267d5b;
+  text-decoration: underline;
+  text-decoration-color: #c3d9ca;
+  text-underline-offset: 3px;
+}
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid #e3ebe5;
+  margin: 28px 0;
+}
+.citation {
+  display: inline-block;
+  border: 1px solid #d5e8da;
+  background: #ecf6ee;
+  color: #4b9162;
+  border-radius: 4px;
+  font:
+    9px "RF Sans",
+    "RF CJK",
+    sans-serif;
+  padding: 1px 5px;
+  vertical-align: super;
+  line-height: 1.6;
+  cursor: pointer;
+  margin: 0 2px;
+  white-space: nowrap;
+}
+.katex {
+  font-size: 1.08em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 0;
+}
+.report-document {
+  font-family: "RF Sans", "RF CJK", sans-serif;
+  background: white;
+  color: #38523f;
+  padding: 48px 52px;
+  font-size: 13px;
+}
+.report-cover {
+  border-bottom: 1px solid #cdded1;
+  padding-bottom: 28px;
+  margin-bottom: 34px;
+}
+.report-brand {
+  font-family: "RF Sans", sans-serif;
+  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #3b8661;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.report-brand > span {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: #a2b4a7;
+}
+.report-type {
+  margin-top: 42px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #91a996;
+}
+.report-cover > h1 {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.65;
+  color: #284d36;
+  margin: 17px 0 23px;
+  overflow-wrap: anywhere;
+}
+.report-meta {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #9aafa0;
+  font-size: 9px;
+}
+.report-meta > span + span {
+  border-left: 1px solid #dce7df;
+  padding-left: 15px;
+}
+.report-document .markdown-body {
+  font-size: 12px;
+  line-height: 2.05;
+  color: #536c5a;
+}
+.report-document .markdown-body h2 {
+  font-size: 17px;
+  letter-spacing: 0.3px;
+}
+.report-document .markdown-body h3 {
+  font-size: 14px;
+}
+.report-source-index {
+  margin-top: 35px;
+  padding-top: 12px;
+  border-top: 1px solid #d8e5dc;
+}
+.report-source-index h2 {
+  font-size: 17px;
+  color: #385e43;
+  margin-bottom: 20px;
+  break-after: avoid;
+}
+.report-reference {
+  display: flex;
+  gap: 14px;
+  margin: 16px 0;
+  break-inside: avoid;
+}
+.report-reference > b {
+  color: #72a080;
+  font-size: 10px;
+  min-width: 23px;
+  font-weight: 400;
+}
+.report-reference strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5b7c65;
+  overflow-wrap: anywhere;
+}
+.report-reference span {
+  display: block;
+  font-size: 9px;
+  color: #93a598;
+  line-height: 1.9;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.report-disclaimer {
+  margin-top: 35px;
+  padding-top: 18px;
+  border-top: 1px solid #e1eae3;
+  font-size: 8px;
+  color: #a7b5aa;
+  line-height: 1.8;
+}
+.report-document .markdown-body button {
+  font-size: 9px;
+}
+@page {
+  size: A4;
+  margin: 19mm 17mm 22mm;
+}
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    font-family: "RF Sans", "RF CJK", sans-serif;
+  }
+  .report-document {
+    padding: 0;
+    font-size: 10.5pt;
+  }
+  .report-document .markdown-body {
+    font-size: 10pt;
+    line-height: 1.9;
+  }
+  .report-cover {
+    padding-bottom: 22px;
+    margin-bottom: 28px;
+  }
+  .report-cover > h1 {
+    font-size: 23pt;
+  }
+  .report-type {
+    margin-top: 28px;
+  }
+  .report-document .markdown-body h2 {
+    font-size: 14pt;
+  }
+  .report-document .markdown-body h3 {
+    font-size: 11pt;
+  }
+  .report-document .markdown-body table {
+    font-size: 8.5pt;
+  }
+  .report-document .markdown-body th,
+  .report-document .markdown-body td {
+    padding: 8px 9px;
+  }
+  .report-brand {
+    font-size: 8pt;
+  }
+  .report-meta {
+    font-size: 8pt;
+  }
+  .report-reference {
+    font-size: 8pt;
+  }
+  .report-disclaimer {
+    font-size: 7pt;
+  }
+  .citation {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .katex-display {
+    overflow: visible;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}
+@media screen and (max-width: 960px) {
+  .report-document {
+    padding: 35px 32px;
+  }
+  .report-cover > h1 {
+    font-size: 24px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .report-document {
+    padding: 27px 22px;
+  }
+  .report-cover > h1 {
+    font-size: 21px;
+  }
+  .report-brand {
+    font-size: 8px;
+  }
+  .report-brand > span {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+  .report-document .markdown-body {
+    font-size: 11px;
+  }
+  .report-document .markdown-body table {
+    font-size: 9px;
+  }
+  .report-document .markdown-body th,
+  .report-document .markdown-body td {
+    padding: 7px 6px;
+  }
+  .report-meta {
+    gap: 9px;
+    font-size: 8px;
+  }
+  .report-meta > span + span {
+    padding-left: 9px;
+  }
+}

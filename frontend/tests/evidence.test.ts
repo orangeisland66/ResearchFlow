@@ -1,0 +1,71 @@
+import { it, expect, vi, afterEach } from "vitest";
+import { mount, flushPromises } from "@vue/test-utils";
+const mocks = vi.hoisted(() => ({ api: vi.fn() }));
+vi.mock("../src/lib/api", () => ({
+  api: mocks.api,
+  openDocument: vi.fn(),
+  notifyError: vi.fn(),
+}));
+import SourceList from "../src/components/SourceList.vue";
+const source = {
+  chunk_id: "chunk-2",
+  document_id: "paper-1",
+  filename: "论文.pdf",
+  page: 2,
+  content: "当前证据",
+  score: 0.8,
+  score_kind: "reranker" as const,
+};
+afterEach(() => vi.clearAllMocks());
+it("loads authorized context on demand, safely renders it and reuses the result", async () => {
+  mocks.api.mockResolvedValue({
+    anchor_id: "chunk-2",
+    chunks: [
+      {
+        id: "chunk-1",
+        chunk_index: 0,
+        page: 1,
+        content: "<script>alert(1)</script> Previous context",
+        is_match: false,
+      },
+      {
+        id: "chunk-2",
+        chunk_index: 1,
+        page: 2,
+        content: "Evidence $E=mc^2$",
+        is_match: true,
+      },
+    ],
+  });
+  const wrapper = mount(SourceList, {
+    props: { sources: [source] },
+    global: { stubs: { "el-empty": true } },
+  });
+  expect(mocks.api).not.toHaveBeenCalled();
+  expect(wrapper.text()).toContain("重排分数 0.8000");
+  await wrapper.get("button[aria-expanded]").trigger("click");
+  await flushPromises();
+  expect(mocks.api).toHaveBeenCalledWith(
+    "/documents/paper-1/chunks/chunk-2/context",
+  );
+  expect(wrapper.find("script").exists()).toBe(false);
+  expect(wrapper.find(".context-match .katex").exists()).toBe(true);
+  expect(wrapper.text()).toContain("Previous context");
+  await wrapper.get("button[aria-expanded]").trigger("click");
+  await wrapper.get("button[aria-expanded]").trigger("click");
+  expect(mocks.api).toHaveBeenCalledTimes(1);
+});
+it("shows stale evidence errors and allows a manual retry", async () => {
+  mocks.api.mockRejectedValueOnce(Error("证据片段不存在，请重新检索"));
+  const wrapper = mount(SourceList, {
+    props: { sources: [source] },
+    global: { stubs: { "el-empty": true } },
+  });
+  await wrapper.get("button[aria-expanded]").trigger("click");
+  await flushPromises();
+  expect(wrapper.get('[role="alert"]').text()).toContain("重新检索");
+  mocks.api.mockResolvedValueOnce({ chunks: [] });
+  await wrapper.get('[role="alert"] button').trigger("click");
+  await flushPromises();
+  expect(mocks.api).toHaveBeenCalledTimes(2);
+});

@@ -1,0 +1,121 @@
+# ResearchFlow · 研究工作台
+
+Vue 3 + Python 科研工作台：管理论文、观察检索过程、追踪研究任务，生成可核验的排版报告。前端采用 Vue 3 / TypeScript / Vite / Pinia / Element Plus，后端保持 API → Service → Repository 分层。
+
+新版包含真实阶段进度、BM25 零命中诊断、可选中英查询扩展、三策略对比，以及共享排版组件的报告预览和 PDF 导出。
+
+开源项目对照后的新增功能：证据前后文、可调重排候选预算与分批进度、分阶段分数、实验 JSON 导出、策略证据重合率和问答输入预算。设计依据及阅读路径见[开源项目对比与优化](docs/开源项目对比与优化.md)。
+
+## 本地启动
+
+需要 Python 3.11+、Node 24，以及 Chrome 或 Chromium（用于 PDF）。核心依赖版本记录在 `requirements.lock`，CPU 模型环境版本记录在 `requirements-models.lock`（本次 Python 3.13 实测环境）。在项目根目录运行：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e '.[dev]'
+# 本机已有 Chrome 可跳过；否则安装与 Python SDK 匹配的浏览器：
+python -m playwright install --with-deps --only-shell chromium
+test -f .env || cp .env.example .env
+python -m scripts.init_db
+cd frontend
+npm ci
+npm run build
+cd ..
+uvicorn app.main:app --reload
+```
+
+打开 http://127.0.0.1:8000 操作界面，或 http://127.0.0.1:8000/docs 查看接口。先注册，再创建会话、上传 PDF、提问。Swagger 的 Authorize 输入登录返回的 access_token。
+
+本机已使用用户级 `researchflow.service` 托管服务，避免临时开发进程退出后页面连接被拒绝。运行中的服务可使用以下命令管理：
+
+```bash
+systemctl --user status researchflow
+systemctl --user restart researchflow
+journalctl --user -u researchflow -n 50 --no-pager
+systemctl --user stop researchflow
+```
+
+该托管使用 `systemd-run --user` 创建的临时单元，会独立于开发终端运行，但不会配置开机自启；系统重启后可使用上面的本地启动命令重新运行。
+
+默认 SQLite + Hash Embedding + 摘录式 Demo LLM，无需密钥。这个模式仅验证工程流程，**不提供真实语义理解与研究推理**，不适合报告模型质量或简历效果指标。
+
+若 `.env` 已存在，请保留，不要覆盖已有配置。当前机器的 Node 24 位于 `.tools/node_modules/.bin`，需要时先执行 `export PATH="$PWD/.tools/node_modules/.bin:$PATH"`。开发模式可在第二个终端执行 `cd frontend && npm run dev`，详见[前端学习指南](docs/前端学习指南.md)。
+
+## 接入真实模型
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e '.[models]'
+```
+
+Docker 构建需额外设置 `INSTALL_MODELS=true`；本地安装可先安装 CPU 版 PyTorch，避免下载 CUDA 依赖。
+
+在 `.env` 设置 `LLM_PROVIDER=deepseek`、`DEEPSEEK_API_KEY`、`EMBEDDING_PROVIDER=bge`、`RERANKER_PROVIDER=bge`。首次启动推理会下载模型，需要网络、磁盘和足够内存。CPU 可运行但较慢；GPU 使用 MODEL_DEVICE=cuda 并安装适配的 PyTorch。
+
+可先运行 `python -m scripts.smoke_embedding`、`python -m scripts.smoke_reranker` 预下载并检查模型。预下载完成后设 `MODEL_LOCAL_ONLY=true`，禁止重新下载权重；严格离线启动可另在进程环境设置 `HF_HUB_OFFLINE=1`；容器缓存与本机独立，首次下载需设为 false。
+
+DeepSeek 地址和模型名配置来自[官方文档](https://api-docs.deepseek.com/)，默认模型 deepseek-flash。BGE-M3 使用 [BAAI 模型](https://huggingface.co/BAAI/bge-m3)。不要将密钥提交到版本库。模型切换后调用文档 reindex 接口；维度变化还需要迁移与重建向量索引。
+
+## Docker 部署
+
+```bash
+test -f .env || cp .env.example .env  # 保留已有配置
+# 编辑 .env 中的模型配置；实际部署设置 APP_ENV=production
+# 并设置 POSTGRES_PASSWORD 为自己的强密码。
+docker compose up --build -d
+```
+
+Compose 启动 PostgreSQL/pgvector、Redis、一次性迁移、API、Celery Worker。API 绑定本机 8000 端口。外网部署应配置 HTTPS 反向代理；持久卷包含论文、模型、数据库和 Redis 数据。默认 Compose 可沿用演示 Provider；production 配置会强制真实模型与 Celery/PostgreSQL。
+
+## 功能与阅读路径
+
+- 注册、登录、撤销 token；资源按用户隔离。
+- PDF 类型/大小/页数限制，按用户 SHA256 去重、安全文件名、解析失败记录、切片、向量化、文件下载和索引重建。
+- Dense、BM25、RRF 混合检索，可选 BGE Reranker；保留页码和 chunk 来源。
+- 数据库会话历史、DeepSeek 流式输出、SSE、无证据时拒绝编造。
+- LangGraph Planner → 检索 → 分析 → 核验 → 报告，引用异常时最多补充检索一次；独立模型核验；计划确认、中断恢复、持久化事件和检查点。
+- Markdown / 表格 / 公式 / 中英文本地字体排版 PDF 报告；用户级 Token/延迟统计；可选 Langfuse。
+- 人工标注集检索消融评估、Docker 和 Alembic。
+
+架构和表关系见 [架构图](docs/架构.md)。先读 `docs/学习指南.md`，从文档上传完整调用链开始。研究任务是有明确边界的多节点工作流，工具调用为受 Pydantic 校验的计划式调用；不是无限循环自主代理，也没有沙箱代码执行能力。
+
+## 测试与评估
+
+```bash
+cd frontend
+npm ci && npm run build && npm run test:unit
+cd ..
+pytest -q
+cd frontend && npm run test:e2e
+```
+
+集成测试覆盖用户隔离、重复上传、失败记录、问答、流式输出、中断恢复和报告导出。测试使用真实 SQLite/PDF/Hash/LangGraph，不需要付费模型。设置 `RESEARCHFLOW_TEST_DATABASE_URL` 可运行 PostgreSQL 测试；该地址必须指向专用测试库，测试会清空并重建业务表。
+
+检索标注 JSONL 每行格式：
+
+```json
+{"question":"论文的实验方法是什么？","relevant_chunk_ids":["替换为真实标注的chunk UUID"]}
+```
+
+```bash
+python -m scripts.evaluate evaluations/dataset.jsonl --user-id 用户UUID
+```
+
+评估输出 Recall@5、MRR@5、nDCG@5、平均延迟，并记录模型与重排配置。更换 chunk size 后应重建索引并重新标注，不能沿用旧 chunk UUID。未提供真实标注和模型运行结果，不预填效果提升数字。
+
+## 已知边界
+
+文本抽取不包含 OCR，双栏、公式和表格仍需人工核验。BM25 在内存计算，上限默认 10000 个切片，超限要求缩小范围；适合个人规模知识库。上传和重建索引在请求线程执行，大文档部署可进一步迁移到文档任务队列。研究任务已进入 Celery，但 local 模式是进程内后台任务。
+
+进程异常退出可能留下 processing 文档或 running 任务，需要运维确认无活跃 worker 后恢复状态；自动租约回收、事务发件箱、自动重试调度仍是后续增强，不能宣称 exactly-once。队列派发失败的 pending 任务可通过 resume 接口重新投递。运行超时由 Celery 硬限制，失败恢复使用数据库检查点。
+
+核验节点的引用范围检查和模型审阅不能保证结论事实正确。SSE 任务流支持 after 游标重连；聊天中途断开不保存完整回答。报告 PDF 使用独立 Chromium 打印入口与 Vue 共享组件，单进程限制同时一个导出。Langfuse 通过可选 SDK 启用，不默认发送论文和提示词正文。缓存仅用于模型实例，尚未实现 Redis 检索缓存。
+
+新增接口见[接口与进度协议](docs/接口与进度协议.md)。查询扩展开关默认关闭；开启会为普通检索或问答增加一次轻量模型调用。研究任务扩展一次并通过检查点复用；策略对比也复用同一次改写。扩展关闭思考模式并要求 JSON 输出，以降低延迟和避免把关键词列表误解析为多个查询；参数依据 [DeepSeek 官方接口](https://api-docs.deepseek.com/api/create-chat-completion/)。
+
+浏览器验收使用独立 SQLite/Demo/Hash 环境，截图不代表真实科研成果。验收文件默认写入 `artifacts/acceptance`，该目录不进入版本库。
+
+## 当前环境验证
+
+见 `docs/验证记录.md`。GitHub 仓库未创建：当前目录的 `.git` 是环境提供的只读占位目录，交付的是本地源代码；请在自己的 Git 仓库中提交和发布。
