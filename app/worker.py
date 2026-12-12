@@ -6,6 +6,8 @@ from app.services.research_service import execute_task
 settings = get_settings()
 celery_app = Celery("researchflow", broker=settings.redis_url, backend=settings.redis_url)
 celery_app.conf.update(
+    task_default_queue="researchflow.research",
+    task_ignore_result=True,  # 报告与执行状态已持久化在业务数据库。
     task_serializer="json",
     accept_content=["json"],
     result_serializer="json",

@@ -119,3 +119,15 @@ python -m scripts.evaluate evaluations/dataset.jsonl --user-id 用户UUID
 ## 当前环境验证
 
 见 `docs/验证记录.md`。GitHub 仓库未创建：当前目录的 `.git` 是环境提供的只读占位目录，交付的是本地源代码；请在自己的 Git 仓库中提交和发布。
+
+### 验证 Redis + Celery 研究任务队列
+
+本机默认 `TASK_BACKEND=local`，Docker Compose 显式启用 `celery`。可在 `/health` 查看实际模式。在 Celery 模式下，`/ready` 检查数据库和 Redis 连通性。worker 消费 `researchflow.research` 队列，任务状态、SSE 事件和报告从业务数据库读取。升级原有部署时先让旧队列中的任务执行完成，再一起更新 API 和 worker。
+
+以下验收使用独立 Redis 实例、临时 SQLite 数据库与离线模型。脚本先验证 worker 启动前 Redis 中确有一条消息，再启动独立 worker，经过人工确认接口恢复任务，检查完成事件和报告。
+
+```bash
+docker run --rm -d --name rf-queue-test -p 127.0.0.1:16379:6379 redis:7-alpine
+.venv/bin/python -m scripts.smoke_redis_queue --redis-url redis://127.0.0.1:16379/0
+docker stop rf-queue-test
+```

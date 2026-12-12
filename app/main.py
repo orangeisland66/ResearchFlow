@@ -3,6 +3,8 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from redis import Redis
+from redis.exceptions import RedisError
 from sqlalchemy import text
 
 from app.api.router import router
@@ -22,13 +24,28 @@ app.mount("/fonts", StaticFiles(directory=frontend / "fonts", check_dir=False), 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "ResearchFlow", "llm_provider": get_settings().llm_provider}
+    settings = get_settings()
+    return {
+        "status": "ok",
+        "service": "ResearchFlow",
+        "llm_provider": settings.llm_provider,
+        "task_backend": settings.task_backend,
+    }
 
 
 @app.get("/ready")
 def ready():
     with get_engine().connect() as connection:
         connection.execute(text("SELECT 1"))
+    settings = get_settings()
+    if settings.task_backend == "celery":
+        try:
+            with Redis.from_url(
+                settings.redis_url, socket_connect_timeout=1, socket_timeout=1
+            ) as broker:
+                broker.ping()
+        except RedisError as exc:
+            raise HTTPException(503, "Redis 任务队列暂不可用") from exc
     return {"status": "ready"}
 
 
