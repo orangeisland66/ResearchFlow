@@ -179,3 +179,5 @@ MCP 使用 stdio，由客户端启动独立进程，并通过已登录用户的 
 `app/services/paper_tools.py` 集中管理论文工具名、说明和执行入口。聊天和 LangGraph 通过同一个 `PaperSearchArguments` 执行 arXiv 搜索。聊天导入通过该模块生成 DeepSeek 的工具定义，再用同一个 `PaperReference` 校验调用参数。认证 API 与聊天共享导入入口。
 
 stdio MCP 服务暴露 `paper_search` 和 `import_paper`。MCP 适配器复用对应的字段约束，通过认证 HTTP API 调用相同的执行入口。LangGraph 研究计划开放只读搜索，仍由 `external_search` 控制。聊天导入由用户的导入指令触发。批量导入的模型筛选仍由聊天编排层负责。
+
+LangGraph 的外部论文搜索默认通过 MCP 执行。创建研究任务时启用外部搜索即可使用。检索节点会用 SDK 启动 stdio 子进程，完成初始化并调用 `paper_search`。设置 `AGENT_PAPER_SEARCH_TRANSPORT=direct` 并重启 API 和任务 worker，可切换至直接调用共享工具。内部子进程使用只读的公开 arXiv 搜索，无需传递账户令牌。外部客户端使用上文的 stdio 配置和账户令牌。

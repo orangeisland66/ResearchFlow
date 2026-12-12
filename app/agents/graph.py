@@ -114,7 +114,14 @@ def build_graph(db, run, saver, progress=None):
             elif call.name == "paper_search" and request.get("external_search"):
                 from app.services.paper_tools import PaperSearchArguments, search_papers
 
-                for source in search_papers(PaperSearchArguments(query=call.arguments.query)):
+                arguments = PaperSearchArguments(query=call.arguments.query)
+                if get_settings().agent_paper_search_transport == "mcp":
+                    from app.agents.tools.paper_mcp_client import search_papers_via_mcp
+
+                    results = search_papers_via_mcp(arguments)
+                else:
+                    results = search_papers(arguments)
+                for source in results:
                     sources[source["chunk_id"]] = source
         return {"sources": list(sources.values())[:20], "rounds": state.get("rounds", 0) + 1}
 

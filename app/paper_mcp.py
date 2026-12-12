@@ -1,6 +1,8 @@
 """MCP stdio 入口。凭据由启动进程注入，用户身份由 ResearchFlow API 校验。"""
 
+import asyncio
 import os
+import sys
 from typing import Annotated
 
 import httpx
@@ -13,6 +15,7 @@ from app.services.paper_tools import (
     PAPER_SEARCH,
     SEARCH_DESCRIPTION,
     PaperSearchArguments,
+    search_papers,
 )
 
 server = FastMCP("ResearchFlow")
@@ -31,6 +34,8 @@ async def paper_search(
     exact_title: bool = False,
 ) -> list[dict]:
     arguments = PaperSearchArguments(query=query, limit=limit, exact_title=exact_title)
+    if "--local-search" in sys.argv[1:]:
+        return await asyncio.to_thread(search_papers, arguments)
     return await call_api("/papers/search", arguments.model_dump())
 
 
