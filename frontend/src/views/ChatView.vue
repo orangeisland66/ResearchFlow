@@ -225,7 +225,7 @@ async function copy(text: string) {
                 '这篇论文的核心创新是什么？',
                 '研究方法有哪些局限？',
                 '对比这些论文的方法与实验结果',
-                '总结与我的课题相关的研究方向',
+                '/search 视觉语言导航',
               ]"
               :key="prompt"
               @click="question = prompt"

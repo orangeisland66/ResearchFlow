@@ -14,6 +14,7 @@ from app.services.paper_tools import (
     IMPORT_PAPER,
     PAPER_SEARCH,
     SEARCH_DESCRIPTION,
+    SEARCH_RATE_LIMITED,
     PaperSearchArguments,
     search_papers,
 )
@@ -35,7 +36,12 @@ async def paper_search(
 ) -> list[dict]:
     arguments = PaperSearchArguments(query=query, limit=limit, exact_title=exact_title)
     if "--local-search" in sys.argv[1:]:
-        return await asyncio.to_thread(search_papers, arguments)
+        try:
+            return await asyncio.to_thread(search_papers, arguments)
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 429:
+                raise ValueError(SEARCH_RATE_LIMITED) from exc
+            raise
     return await call_api("/papers/search", arguments.model_dump())
 
 

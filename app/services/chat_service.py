@@ -72,8 +72,11 @@ def save_turn(db, request, answer, sources, diagnostics=None):
     db.commit()
 
 
-def import_turn(db, user_id, request, intent, progress=None):
-    result = chat_import.run_import(db, user_id, request, intent, progress)
+def paper_tool_turn(db, user_id, request, intent, progress=None):
+    if intent.action == "search_papers":
+        result = chat_import.run_search(user_id, intent, progress)
+    else:
+        result = chat_import.run_import(db, user_id, request, intent, progress)
     save_turn(db, request, result["answer"], result["sources"], result["diagnostics"])
     return result
 
@@ -81,7 +84,7 @@ def import_turn(db, user_id, request, intent, progress=None):
 def answer(db, user_id, request):
     intent = chat_import.classify(db, user_id, request)
     if intent.action != "analyze":
-        return import_turn(db, user_id, request, intent)
+        return paper_tool_turn(db, user_id, request, intent)
     messages, sources, diagnostics = prepare_result(db, user_id, request)
     result = (
         LLMService(user_id).chat(messages)

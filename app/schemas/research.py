@@ -7,7 +7,6 @@ from app.schemas.chat import ChatRequest
 
 class ResearchRequest(ChatRequest):
     require_approval: bool = False
-    external_search: bool = False
 
 
 class ToolArguments(BaseModel):
@@ -15,7 +14,7 @@ class ToolArguments(BaseModel):
 
 
 class ToolCall(BaseModel):
-    name: Literal["knowledge_search", "paper_search"]
+    name: Literal["knowledge_search"]
     arguments: ToolArguments
 
 

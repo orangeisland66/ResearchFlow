@@ -1,4 +1,4 @@
-"""论文工具的参数契约和执行入口，供聊天、LangGraph、HTTP 与 MCP 共用。"""
+"""论文工具的参数契约和执行入口，供聊天、HTTP 与 MCP 共用。"""
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -6,6 +6,7 @@ from app.agents.tools.paper_search import paper_search
 from app.services.paper_import import PaperReference, import_paper
 
 PAPER_SEARCH = "paper_search"
+SEARCH_RATE_LIMITED = "arXiv 限制了请求频率，请稍后重试"
 IMPORT_PAPER = "import_paper"
 SEARCH_DESCRIPTION = "在 arXiv 搜索论文，返回标题、摘要和来源。"
 IMPORT_DESCRIPTION = "将指定编号的 arXiv 论文导入当前账户，返回索引状态和来源。"

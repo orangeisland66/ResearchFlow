@@ -91,38 +91,35 @@ def build_graph(db, run, saver, progress=None):
         return {"query_expansion": expansion}
 
     def retrieval(state):
-        sources = {s["chunk_id"]: s for s in state.get("sources", [])}
-        for call in Plan.model_validate(state["plan"]).tools:
-            if call.name == "knowledge_search":
-                query = SearchRequest(
-                    question=call.arguments.query,
-                    document_ids=request.get("document_ids"),
-                    top_k=request.get("top_k", 5),
-                    mode=request.get("mode", "hybrid"),
-                    rerank=request.get("rerank", True),
-                    rerank_candidates=request.get("rerank_candidates", 20),
-                )
-                expansion = dict(state.get("query_expansion", {}))
-                expansion["queries"] = (
-                    list(dict.fromkeys([call.arguments.query, *expansion.get("queries", [])]))[:3]
-                    if request.get("expand_query")
-                    else [call.arguments.query]
-                )
-                result = retrieve(db, run.user_id, query, progress, expansion)
-                for source in result.sources:
-                    sources[source["chunk_id"]] = source
-            elif call.name == "paper_search" and request.get("external_search"):
-                from app.services.paper_tools import PaperSearchArguments, search_papers
-
-                arguments = PaperSearchArguments(query=call.arguments.query)
-                if get_settings().agent_paper_search_transport == "mcp":
-                    from app.agents.tools.paper_mcp_client import search_papers_via_mcp
-
-                    results = search_papers_via_mcp(arguments)
-                else:
-                    results = search_papers(arguments)
-                for source in results:
-                    sources[source["chunk_id"]] = source
+        sources = {s["chunk_id"]: s for s in state.get("sources", []) if s.get("document_id")}
+        # 已保存的计划可能包含旧的 paper_search 调用。
+        calls = [
+            ToolCall.model_validate(item)
+            for item in state["plan"]["tools"]
+            if item.get("name") == "knowledge_search"
+        ] or [
+            ToolCall(
+                name="knowledge_search", arguments=ToolArguments(query=state["question"][:1000])
+            )
+        ]
+        for call in calls:
+            query = SearchRequest(
+                question=call.arguments.query,
+                document_ids=request.get("document_ids"),
+                top_k=request.get("top_k", 5),
+                mode=request.get("mode", "hybrid"),
+                rerank=request.get("rerank", True),
+                rerank_candidates=request.get("rerank_candidates", 20),
+            )
+            expansion = dict(state.get("query_expansion", {}))
+            expansion["queries"] = (
+                list(dict.fromkeys([call.arguments.query, *expansion.get("queries", [])]))[:3]
+                if request.get("expand_query")
+                else [call.arguments.query]
+            )
+            result = retrieve(db, run.user_id, query, progress, expansion)
+            for source in result.sources:
+                sources[source["chunk_id"]] = source
         return {"sources": list(sources.values())[:20], "rounds": state.get("rounds", 0) + 1}
 
     def analysis(state):
@@ -207,7 +204,7 @@ def build_graph(db, run, saver, progress=None):
     def report(state):
         references = "\n".join(
             f"- [{i}] {source['filename']} · "
-            + (f"第 {source['page']} 页" if source.get("page") else "外部摘要")
+            + (f"第 {source['page']} 页" if source.get("page") else "页码未记录")
             for i, source in enumerate(state["sources"], 1)
         )
         papers = len(

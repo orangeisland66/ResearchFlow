@@ -34,8 +34,9 @@ def stream_chat(body: ChatRequest, user=Depends(current_user), db: Session = Dep
 
             intent = chat_import.classify(session, user_id, body, progress)
             if intent.action != "analyze":
-                result = chat_service.import_turn(session, user_id, body, intent, progress)
-                emit("paper_imported", result["diagnostics"])
+                result = chat_service.paper_tool_turn(session, user_id, body, intent, progress)
+                if intent.action != "search_papers":
+                    emit("paper_imported", result["diagnostics"])
                 emit("token", {"text": result["answer"]})
                 emit("done", result)
                 return

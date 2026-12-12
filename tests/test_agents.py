@@ -76,3 +76,33 @@ def test_failed_retrieval_reuses_expansion_on_resume(client, monkeypatch):
     assert client.post(path + "/resume", headers=headers).status_code == 200
     assert client.get(path, headers=headers).json()["data"]["status"] == "completed"
     assert len(expansions) == 1
+
+
+def test_legacy_external_search_checkpoint_uses_local_evidence(client):
+    from uuid import UUID
+
+    from app.agents.graph import build_graph
+    from app.core.database import session_factory
+    from app.models import Document
+
+    headers = auth(client)
+    doc = client.post(
+        "/api/v1/documents/upload",
+        headers=headers,
+        files={"file": ("local.pdf", pdf_bytes())},
+    ).json()["data"]
+    with session_factory()() as db:
+        from types import SimpleNamespace
+
+        user_id = db.get(Document, UUID(doc["id"])).user_id
+        run = SimpleNamespace(user_id=user_id, id=None, input={"external_search": True})
+        graph = build_graph(db, run, saver=None)
+        result = graph.nodes["retrieval"].invoke(
+            {
+                "question": "medical images",
+                "plan": {"tools": [{"name": "paper_search", "arguments": {"query": "arXiv"}}]},
+                "sources": [{"chunk_id": "legacy-arxiv", "document_id": None}],
+            }
+        )
+        assert result["sources"]
+        assert {source["document_id"] for source in result["sources"]} == {doc["id"]}

@@ -2,10 +2,7 @@ import json
 import re
 import unicodedata
 from typing import Literal
-from xml.etree.ElementTree import ParseError
 
-import httpx
-from defusedxml.common import DefusedXmlException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.core.config import get_settings
@@ -13,18 +10,22 @@ from app.core.exceptions import AppError
 from app.repositories.conversation_repo import ConversationRepository
 from app.services.llm_service import LLMService
 from app.services.paper_import import ARXIV_ID, PaperReference, reference_from_text
+from app.services.paper_mcp_client import search_papers_via_mcp
 from app.services.paper_tools import (
     IMPORT_DESCRIPTION,
     IMPORT_PAPER,
+    PAPER_SEARCH,
+    SEARCH_DESCRIPTION,
     PaperSearchArguments,
     function_definition,
     import_document,
-    search_papers,
 )
 from app.services.progress import ProgressReporter
 
 IMPORT_PREFIX = re.compile(r"^(?:/import(?:\s+|$)|(?:你\s*)?(?:请\s*)?(?:帮我\s*)?导入\s*)")
 
+
+SEARCH_COMMAND = re.compile(r"^/search\s+(?P<query>.+)$")
 
 TOPIC_IMPORT = re.compile(
     r"^(?:请\s*)?(?:帮我\s*)?(?:寻找|查找|搜索)\s*(?P<topic>.+?)(?:方向)?的"
@@ -43,10 +44,7 @@ def import_topic(db, user_id, topic, count, reporter):
     if not search_term or len(search_term) > 200:
         raise AppError(422, "请输入简明的研究方向")
     with reporter.stage("paper_lookup", "搜索 arXiv 候选论文"):
-        try:
-            candidates = search_papers(PaperSearchArguments(query=f'"{search_term}"', limit=30))
-        except (httpx.HTTPError, ParseError, DefusedXmlException, ValueError) as exc:
-            raise AppError(502, "arXiv 论文搜索暂不可用，请稍后重试") from exc
+        candidates = find_papers(user_id, PaperSearchArguments(query=f'"{search_term}"', limit=30))
         papers = {}
         seen = set()
         for item in candidates:
@@ -125,7 +123,7 @@ def import_topic(db, user_id, topic, count, reporter):
 
 class ChatIntent(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
-    action: Literal["analyze", "import_paper", "import_topic"]
+    action: Literal["analyze", "search_papers", "import_paper", "import_topic"]
     target: str = Field("", max_length=300)
     count: int = Field(5, ge=1, le=10)
 
@@ -133,6 +131,8 @@ class ChatIntent(BaseModel):
 def classify(db, user_id, request, progress=None):
     ConversationRepository(db, user_id).get(request.conversation_id)
     db.close()
+    if match := SEARCH_COMMAND.fullmatch(request.question):
+        return ChatIntent(action="search_papers", target=match["query"][:300])
     if get_settings().llm_provider == "demo":
         if match := TOPIC_IMPORT.fullmatch(request.question):
             return ChatIntent(
@@ -156,8 +156,9 @@ def classify(db, user_id, request, progress=None):
                         '仅输出 JSON 对象。分析示例 {"action":"analyze"}。'
                         '单篇导入示例 {"action":"import_paper","target":"Attention Is All You Need"}。'
                         '批量导入示例 {"action":"import_topic","target":"vision and language navigation","count":5}。'
-                        "count 仅用于批量导入，省略无关字段。"
-                        "默认 analyze，用于论文问答、总结、对比、讨论如何导入或仅搜索。"
+                        '仅搜索示例 {"action":"search_papers","target":"vision and language navigation","count":5}。'
+                        "count 仅用于搜索和批量导入，省略无关字段。"
+                        "默认 analyze，用于论文问答、总结、对比、讨论如何导入。明确要求查找或推荐在线论文但未要求入库时用 search_papers，target 为搜索词。"
                         "用户明确要求将一篇论文加入文献库时用 import_paper，target 写原文中的标题或编号，不推测编号。"
                         "用户明确要求按方向寻找并导入时用 import_topic，target 为主题搜索词（可用英文），"
                         "count 为请求数量，范围 1 到 10，没指定数量则为 5。"
@@ -176,7 +177,7 @@ def classify(db, user_id, request, progress=None):
             if isinstance(payload, dict) and payload.get("action") == "analyze":
                 return ChatIntent(action="analyze")
             intent = ChatIntent.model_validate(payload)
-            if intent.action == "import_topic" and not intent.target:
+            if intent.action in {"import_topic", "search_papers"} and not intent.target:
                 raise AppError(422, "请提供要寻找的论文方向")
             return intent
     except (ValueError, APIError, AppError) as exc:
@@ -197,15 +198,57 @@ def normalize_title(title):
     return " ".join(re.findall(r"\w+", text))
 
 
-def resolve_title(question):
+def find_papers(user_id, arguments):
+    if get_settings().llm_provider == "deepseek":
+        function = function_definition(PAPER_SEARCH, SEARCH_DESCRIPTION, PaperSearchArguments)
+        call = LLMService(user_id).function_call(
+            "调用论文搜索工具。按这些参数查询，保持精确标题模式和数量设置。\n"
+            + arguments.model_dump_json(),
+            function,
+        )
+        try:
+            proposed = PaperSearchArguments.model_validate_json(call.function.arguments)
+        except ValidationError as exc:
+            raise AppError(502, "模型返回的论文搜索参数无效") from exc
+        if (
+            proposed.exact_title != arguments.exact_title
+            or proposed.limit != arguments.limit
+            or (
+                arguments.exact_title
+                and normalize_title(proposed.query) != normalize_title(arguments.query)
+            )
+        ):
+            raise AppError(502, "模型返回的搜索参数与请求不符")
+        if not arguments.exact_title:
+            arguments = proposed
+    return search_papers_via_mcp(arguments)
+
+
+def run_search(user_id, intent, progress=None):
+    query = TOPIC_ALIASES.get(intent.target.casefold(), intent.target)
+    with ProgressReporter(progress).stage("paper_lookup", "通过 MCP 搜索 arXiv"):
+        papers = find_papers(user_id, PaperSearchArguments(query=query, limit=intent.count))
+    lines = [
+        f"- [{title}]({url})"
+        for paper in papers
+        if (title := " ".join((paper.get("filename") or "").split()))
+        and re.fullmatch(rf"https?://arxiv\.org/abs/({ARXIV_ID})", url := paper.get("url") or "")
+    ]
+    return {
+        "answer": "找到以下 arXiv 论文\n\n" + "\n".join(lines)
+        if lines
+        else "未找到可展示的 arXiv 论文。",
+        "sources": [],
+        "diagnostics": {"action": "search_papers", "transport": "mcp"},
+    }
+
+
+def resolve_title(user_id, question):
     title = IMPORT_PREFIX.sub("", question, count=1).strip().strip('《》"“”')
     normalized = normalize_title(title)
     if not normalized or len(title) > 300:
         raise AppError(422, "请输入完整论文标题或 arXiv 编号")
-    try:
-        candidates = search_papers(PaperSearchArguments(query=normalized, exact_title=True))
-    except (httpx.HTTPError, ParseError, DefusedXmlException, ValueError) as exc:
-        raise AppError(502, "arXiv 标题查询暂不可用，可稍后重试或输入论文编号") from exc
+    candidates = find_papers(user_id, PaperSearchArguments(query=normalized, exact_title=True))
     matches = set()
     for candidate in candidates:
         url = candidate.get("url") or ""
@@ -231,7 +274,7 @@ def run_import(db, user_id, request, intent, progress=None):
         if not target or target.casefold() not in request.question.casefold():
             target = request.question
         with reporter.stage("paper_lookup", "按标题查找 arXiv 论文"):
-            expected, title = resolve_title(target)
+            expected, title = resolve_title(user_id, target)
     paper = expected
     call_id = None
     if get_settings().llm_provider == "deepseek":

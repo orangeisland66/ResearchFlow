@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -85,7 +86,7 @@ def test_chat_import_by_exact_title(client, monkeypatch):
         assert arxiv_id == "1706.03762v7"
         return pdf_bytes()
 
-    monkeypatch.setattr(chat_import, "search_papers", search)
+    monkeypatch.setattr(chat_import, "search_papers_via_mcp", search)
     monkeypatch.setattr(paper_import, "download_pdf", download)
     headers = auth(client)
     cid = client.post("/api/v1/conversations", headers=headers, json={}).json()["data"]["id"]
@@ -118,21 +119,24 @@ def test_topic_import_continues_after_one_failure(client, monkeypatch):
             raise AppError(502, "下载失败")
         return pdf_bytes(f"PDF fixture {identifier}")
 
-    monkeypatch.setattr(chat_import, "search_papers", search)
+    monkeypatch.setattr(chat_import, "search_papers_via_mcp", search)
     monkeypatch.setattr(paper_import, "download_pdf", download)
     monkeypatch.setattr(get_settings(), "llm_provider", "deepseek")
     monkeypatch.setattr(
         LLMService, "chat", lambda *a, **k: '{"action":"import_topic","target":"vln","count":5}'
     )
-    monkeypatch.setattr(
-        LLMService,
-        "function_call",
-        lambda *a: SimpleNamespace(
-            function=SimpleNamespace(
-                arguments='{"arxiv_ids":["1706.00001","1706.00002","1706.00003","1706.00004","1706.00005"]}'
+
+    def function_call(_self, _prompt, function):
+        if function["name"] == "paper_search":
+            arguments = json.dumps({"query": '"vision and language navigation"', "limit": 30})
+        else:
+            assert function["name"] == "select_papers"
+            arguments = (
+                '{"arxiv_ids":["1706.00001","1706.00002","1706.00003","1706.00004","1706.00005"]}'
             )
-        ),
-    )
+        return SimpleNamespace(function=SimpleNamespace(arguments=arguments))
+
+    monkeypatch.setattr(LLMService, "function_call", function_call)
     headers = auth(client)
     cid = client.post("/api/v1/conversations", headers=headers, json={}).json()["data"]["id"]
     response = client.post(
@@ -162,3 +166,38 @@ def test_summary_continues_when_intent_has_invalid_fields(client, monkeypatch, r
     )
     assert result.status_code == 200
     assert result.json()["data"]["diagnostics"]["no_results_reason"] == "no_indexed_documents"
+
+
+def test_chat_search_uses_function_arguments_with_mcp_and_does_not_import(client, monkeypatch):
+    from app.services import chat_import
+
+    monkeypatch.setattr(get_settings(), "llm_provider", "deepseek")
+    monkeypatch.setattr(
+        LLMService,
+        "chat",
+        lambda *args, **kwargs: '{"action":"search_papers","target":"VLN","count":2}',
+    )
+
+    def function_call(_self, _prompt, function):
+        assert function["name"] == "paper_search"
+        return SimpleNamespace(
+            function=SimpleNamespace(arguments='{"query":"VLN benchmarks","limit":2}')
+        )
+
+    def mcp_search(arguments):
+        assert arguments.query == "VLN benchmarks" and arguments.limit == 2
+        return [{"filename": "Room-to-Room", "url": "https://arxiv.org/abs/1711.07280"}]
+
+    monkeypatch.setattr(LLMService, "function_call", function_call)
+    monkeypatch.setattr(chat_import, "search_papers_via_mcp", mcp_search)
+    headers = auth(client)
+    cid = client.post("/api/v1/conversations", headers=headers, json={}).json()["data"]["id"]
+    response = client.post(
+        "/api/v1/chat/stream",
+        headers=headers,
+        json={"conversation_id": cid, "question": "帮我找两篇 VLN 方向的在线论文"},
+    )
+    assert response.status_code == 200
+    assert "Room-to-Room" in response.text and "event: done" in response.text
+    assert "event: paper_imported" not in response.text
+    assert client.get("/api/v1/documents", headers=headers).json()["data"] == []

@@ -22,7 +22,6 @@ const research = useResearch(),
   router = useRouter(),
   question = ref(""),
   approval = ref(true),
-  external = ref(false),
   busy = ref(false),
   showCreate = ref(false);
 const expansion = computed(
@@ -66,7 +65,6 @@ async function create() {
       ...ws.payload(question.value),
       conversation_id: conversation.id,
       require_approval: approval.value,
-      external_search: external.value,
     });
     showCreate.value = false;
     question.value = "";
@@ -253,9 +251,6 @@ async function resume() {
     <div class="dialog-controls"><SearchControls /></div>
     <label class="checkbox-label"
       ><el-checkbox v-model="approval" />计划完成后，等待我确认再继续</label
-    ><label class="checkbox-label"
-      ><el-checkbox v-model="external" />允许规划器检索 arXiv
-      摘要（不会自动下载全文）</label
     ><template #footer
       ><el-button @click="showCreate = false">取消</el-button
       ><el-button

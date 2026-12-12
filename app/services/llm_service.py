@@ -106,13 +106,14 @@ class LLMService:
                 output_tokens = response.usage.completion_tokens
             calls = response.choices[0].message.tool_calls if response.choices else None
             if not calls or len(calls) != 1 or calls[0].function.name != function["name"]:
-                raise AppError(502, "模型未返回预期的论文导入工具调用")
+                raise AppError(502, "模型未返回预期的论文工具调用")
             status = "completed"
             return calls[0]
         except APIError as exc:
-            raise AppError(502, "论文导入工具调用失败，请检查模型配置或稍后重试") from exc
+            raise AppError(502, "论文工具调用失败，请检查模型配置或稍后重试") from exc
         finally:
-            self.record_call("paper_import", started, input_tokens, output_tokens, status)
+            purpose = "paper_search" if function["name"] == "paper_search" else "paper_import"
+            self.record_call(purpose, started, input_tokens, output_tokens, status)
 
     def record_call(self, purpose, started, input_tokens, output_tokens, status):
         settings = get_settings()

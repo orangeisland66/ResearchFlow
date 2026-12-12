@@ -149,9 +149,9 @@ docker stop rf-queue-test
 
 ### 从聊天或 MCP 导入在线论文
 
-在知识问答中发送 `请帮我导入 arXiv:1706.03762v7` 或 `/import 1706.03762v7`。也可以选择输入框上方的“导入论文”，粘贴 arXiv 摘要页、PDF 链接或编号。每次导入一篇，当前支持新版数字编号和明确的版本号。完成后，聊天自动将检索范围切到这篇文献，可直接追问“这篇论文提出了什么方法？”。
+在知识问答中发送 `请帮我导入 arXiv:1706.03762v7` 或 `/import 1706.03762v7`。也可以选择输入框上方的“导入论文”，粘贴论文标题、arXiv 摘要页、PDF 链接或编号。按主题也可以批量导入，编号支持新版数字格式及版本号。完成后，聊天自动将检索范围切到这篇文献，可直接追问“这篇论文提出了什么方法？”。
 
-DeepSeek 模式下，显式导入触发一次原生 function call，传入工具定义并校验返回的工具名、参数及论文编号。下载地址由服务端根据编号构建。SSE 推送工具调用、下载、索引阶段，导入回执和来源链接保存在对话记录中。离线 Demo 直接解析编号，仍然需要网络下载论文。文件大小、解析限制、用户隔离和 SHA256 去重沿用本地上传流程。关闭页面时，已进入入库阶段的任务可能仍会完成，可在文献库查看。
+DeepSeek 模式下，指定单篇论文的导入会触发原生 Function Calling，传入工具定义并校验返回的工具名、参数及论文编号。下载地址由服务端根据编号构建。SSE 推送工具调用、下载、索引阶段，导入回执和来源链接保存在对话记录中。离线 Demo 直接解析编号，仍然需要网络下载论文。文件大小、解析限制、用户隔离和 SHA256 去重沿用本地上传流程。关闭页面时，已进入入库阶段的任务可能仍会完成，可在文献库查看。
 
 MCP 使用 stdio，由客户端启动独立进程，并通过已登录用户的 API 导入。先启动 ResearchFlow，通过 `POST /api/v1/auth/login` 获取该用户的 `data.access_token`。在 MCP 客户端中添加下列配置，将路径、API 地址和令牌替换为实际值。令牌到期后重新登录并更新客户端配置。
 
@@ -174,10 +174,10 @@ MCP 使用 stdio，由客户端启动独立进程，并通过已登录用户的 
 
 联调记录：在临时 SQLite 库和 Hash Embedding 环境中，MCP SDK 客户端通过 stdio 导入真实论文 `1706.03762v7` 并生成 69 个片段。随后通过真实 DeepSeek function call 导入同一版本，两个入口返回相同的文献 ID，文献库记录数为 1。
 
-### 论文工具的统一入口
+### 对话搜索与报告生成
 
-`app/services/paper_tools.py` 集中管理论文工具名、说明和执行入口。聊天和 LangGraph 通过同一个 `PaperSearchArguments` 执行 arXiv 搜索。聊天导入通过该模块生成 DeepSeek 的工具定义，再用同一个 `PaperReference` 校验调用参数。认证 API 与聊天共享导入入口。
+在知识问答输入「帮我找五篇视觉语言导航方向的在线论文」可查看 arXiv 候选，也可以使用 `/search vision language navigation`。要求「查找并导入」时，对话会从候选中选择论文并执行入库。按完整标题导入也使用相同的搜索链路。
 
-stdio MCP 服务暴露 `paper_search` 和 `import_paper`。MCP 适配器复用对应的字段约束，通过认证 HTTP API 调用相同的执行入口。LangGraph 研究计划开放只读搜索，仍由 `external_search` 控制。聊天导入由用户的导入指令触发。批量导入的模型筛选仍由聊天编排层负责。
+DeepSeek 模式下，模型通过 Function Calling 生成 `paper_search` 参数，后端使用 Pydantic 校验，再由 MCP Client 启动 stdio 子进程并调用 FastMCP Server。该子进程调用共享论文搜索工具查询公开 arXiv。Demo 模式支持 `/search`，由代码构造参数并通过 MCP 执行。聊天的下载与索引由认证后的应用服务处理。
 
-LangGraph 的外部论文搜索默认通过 MCP 执行。创建研究任务时启用外部搜索即可使用。检索节点会用 SDK 启动 stdio 子进程，完成初始化并调用 `paper_search`。设置 `AGENT_PAPER_SEARCH_TRANSPORT=direct` 并重启 API 和任务 worker，可切换至直接调用共享工具。内部子进程使用只读的公开 arXiv 搜索，无需传递账户令牌。外部客户端使用上文的 stdio 配置和账户令牌。
+研究报告的 LangGraph 计划仅提供 `knowledge_search`，基于当前账户下已索引的论文检索证据。如果需要新论文，可以先从聊天搜索并导入，再选择文献生成报告。

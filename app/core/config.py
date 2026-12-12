@@ -7,7 +7,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    agent_paper_search_transport: Literal["direct", "mcp"] = "mcp"
     """环境变量不区分大小写；只在这里读取环境，避免业务模块到处 getenv。"""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
