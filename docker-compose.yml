@@ -9,6 +9,9 @@ x-app: &app
     DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-researchflow-local}@postgres:5432/researchflow
     REDIS_URL: redis://redis:6379/0
     TASK_BACKEND: celery
+    METRICS_CACHE: ${METRICS_CACHE:-true}
+    QUERY_VECTOR_CACHE: ${QUERY_VECTOR_CACHE:-true}
+    QUERY_CACHE_URL: redis://query-cache:6379/0
   volumes:
     - uploads:/srv/researchflow/storage
     - models:/home/researchflow/.cache
@@ -39,6 +42,10 @@ services:
       test: [CMD, redis-cli, ping]
       interval: 5s
       retries: 10
+  query-cache:
+    image: redis:7-alpine
+    command: [redis-server, --maxmemory, 64mb, --maxmemory-policy, allkeys-lru, --save, ""]
+    restart: unless-stopped
   migrate:
     <<: *app
     command: [python, -m, scripts.init_db]
@@ -47,6 +54,8 @@ services:
     ports:
       - '127.0.0.1:8000:8000'
     depends_on:
+      query-cache:
+        condition: service_started
       migrate:
         condition: service_completed_successfully
     restart: unless-stopped
@@ -54,6 +63,8 @@ services:
     <<: *app
     command: [celery, -A, app.worker.celery_app, worker, --loglevel=info, --concurrency=1]
     depends_on:
+      query-cache:
+        condition: service_started
       migrate:
         condition: service_completed_successfully
     restart: unless-stopped

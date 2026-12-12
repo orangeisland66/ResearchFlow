@@ -35,6 +35,11 @@ class Settings(BaseSettings):
     lexical_corpus_limit: int = Field(10000, ge=1)
     task_backend: Literal["local", "celery"] = "local"
     redis_url: str = "redis://localhost:6379/0"
+    metrics_cache: bool = False
+    metrics_cache_ttl: int = Field(10, ge=1, le=120)
+    query_vector_cache: bool = False
+    query_cache_url: str | None = None
+    query_cache_ttl: int = Field(600, ge=1, le=86400)
     task_timeout: int = Field(600, ge=10)
     token_ttl_hours: int = Field(24, ge=1, le=720)
     allow_registration: bool = True

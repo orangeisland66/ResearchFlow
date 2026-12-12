@@ -12,6 +12,7 @@ from app.repositories.document_repo import DocumentRepository
 from app.services.embedding_service import get_embedding
 from app.services.progress import ProgressReporter
 from app.services.query_service import expand_query
+from app.services.query_vector_cache import encode_queries
 from app.utils.tokenizer import tokenize
 
 
@@ -115,7 +116,9 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
             if any(model != embedding.identity for model in identities):
                 raise AppError(409, "Embedding 模型已变更，请重建文档索引；BM25 仍可独立使用")
         with reporter.stage("embedding", "编码检索问题") as counts:
-            vectors = embedding.encode(queries)
+            vectors, diagnostics["query_vector_cache"] = encode_queries(
+                embedding, queries, user_id, settings
+            )
             counts.update(completed=len(queries), total=len(queries))
         with reporter.stage("dense_retrieval", "召回语义相关片段") as counts:
             for vector in vectors:

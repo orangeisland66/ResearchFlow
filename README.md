@@ -110,7 +110,7 @@ python -m scripts.evaluate evaluations/dataset.jsonl --user-id 用户UUID
 
 进程异常退出可能留下 processing 文档或 running 任务，需要运维确认无活跃 worker 后恢复状态；自动租约回收、事务发件箱、自动重试调度仍是后续增强，不能宣称 exactly-once。队列派发失败的 pending 任务可通过 resume 接口重新投递。运行超时由 Celery 硬限制，失败恢复使用数据库检查点。
 
-核验节点的引用范围检查和模型审阅不能保证结论事实正确。SSE 任务流支持 after 游标重连；聊天中途断开不保存完整回答。报告 PDF 使用独立 Chromium 打印入口与 Vue 共享组件，单进程限制同时一个导出。Langfuse 通过可选 SDK 启用，不默认发送论文和提示词正文。缓存仅用于模型实例，尚未实现 Redis 检索缓存。
+核验节点的引用范围检查和模型审阅不能保证结论事实正确。SSE 任务流支持 after 游标重连；聊天中途断开不保存完整回答。报告 PDF 使用独立 Chromium 打印入口与 Vue 共享组件，单进程限制同时一个导出。Langfuse 通过可选 SDK 启用，不默认发送论文和提示词正文。Dense 和 Hybrid 在文档权限校验后可复用查询向量。Compose 默认使用独立的 64 MB Redis 缓存实例，使用 allkeys-lru 淘汰缓存，Celery 队列继续使用启用 AOF 的 Redis 实例。
 
 新增接口见[接口与进度协议](docs/接口与进度协议.md)。查询扩展开关默认关闭；开启会为普通检索或问答增加一次轻量模型调用。研究任务扩展一次并通过检查点复用；策略对比也复用同一次改写。扩展关闭思考模式并要求 JSON 输出，以降低延迟和避免把关键词列表误解析为多个查询；参数依据 [DeepSeek 官方接口](https://api-docs.deepseek.com/api/create-chat-completion/)。
 
@@ -131,3 +131,11 @@ docker run --rm -d --name rf-queue-test -p 127.0.0.1:16379:6379 redis:7-alpine
 .venv/bin/python -m scripts.smoke_redis_queue --redis-url redis://127.0.0.1:16379/0
 docker stop rf-queue-test
 ```
+
+### Redis 如何为数据库分担读取压力
+
+运行概览 `GET /api/v1/metrics` 每次回源需要分别读取最近的模型调用和研究任务。Compose 默认开启 `METRICS_CACHE`，按已认证用户和模型服务缓存统计快照。默认有效期为 10 秒，加上 0–2 秒随机抖动。新任务或调用可能在下一个刷新周期才计入统计。认证仍逐次查库，任务详情和执行事件仍能即时读取。
+
+冷缓存下，第一个取得 Redis 锁的请求二次检查缓存，查询数据库并写回。其他请求最多等待约 0.6 秒再检查缓存。Redis 故障或等待超时时，请求直接回源，因此慢查询或缓存故障期间仍可能有多个请求查询数据库。查询向量也复用这套机制，分别用开关和 TTL 控制。可在概览响应头 `X-ResearchFlow-Cache` 查看命中、回源或降级状态。
+
+本地直接启动时两个缓存默认关闭。要单独启用统计缓存，设置 `METRICS_CACHE=true` 和 `QUERY_CACHE_URL` 并重启 API。该地址同时供统计缓存和查询向量缓存使用。建议为每个部署分配独立缓存实例。运行并发回归时，将 `RF_TEST_CACHE_URL` 指向专用测试 Redis，执行 `.venv/bin/pytest -q tests/test_metrics_cache.py tests/test_query_vector_cache.py`。
