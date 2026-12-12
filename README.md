@@ -173,3 +173,9 @@ MCP 使用 stdio，由客户端启动独立进程，并通过已登录用户的 
 在该虚拟环境执行 `pip install -e .`，这样客户端从其他目录启动也能找到模块。客户端可通过 `tools/list` 发现 `import_paper`，通过 `tools/call` 传入 `{"arxiv_id":"1706.03762v7"}`。这个工具调用认证接口 `POST /api/v1/documents/import`，返回文献 ID、片段数及来源地址。调用方可直接使用该回执，导入过程无需额外的文本生成。
 
 联调记录：在临时 SQLite 库和 Hash Embedding 环境中，MCP SDK 客户端通过 stdio 导入真实论文 `1706.03762v7` 并生成 69 个片段。随后通过真实 DeepSeek function call 导入同一版本，两个入口返回相同的文献 ID，文献库记录数为 1。
+
+### 论文工具的统一入口
+
+`app/services/paper_tools.py` 集中管理论文工具名、说明和执行入口。聊天和 LangGraph 通过同一个 `PaperSearchArguments` 执行 arXiv 搜索。聊天导入通过该模块生成 DeepSeek 的工具定义，再用同一个 `PaperReference` 校验调用参数。认证 API 与聊天共享导入入口。
+
+stdio MCP 服务暴露 `paper_search` 和 `import_paper`。MCP 适配器复用对应的字段约束，通过认证 HTTP API 调用相同的执行入口。LangGraph 研究计划开放只读搜索，仍由 `external_search` 控制。聊天导入由用户的导入指令触发。批量导入的模型筛选仍由聊天编排层负责。

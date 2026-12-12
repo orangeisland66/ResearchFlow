@@ -112,9 +112,9 @@ def build_graph(db, run, saver, progress=None):
                 for source in result.sources:
                     sources[source["chunk_id"]] = source
             elif call.name == "paper_search" and request.get("external_search"):
-                from app.agents.tools.paper_search import paper_search
+                from app.services.paper_tools import PaperSearchArguments, search_papers
 
-                for source in paper_search(call.arguments.query):
+                for source in search_papers(PaperSearchArguments(query=call.arguments.query)):
                     sources[source["chunk_id"]] = source
         return {"sources": list(sources.values())[:20], "rounds": state.get("rounds", 0) + 1}
 

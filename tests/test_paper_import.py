@@ -70,7 +70,8 @@ def test_arxiv_routing_and_limits():
 def test_chat_import_by_exact_title(client, monkeypatch):
     from app.services import chat_import
 
-    def search(title, *, exact_title):
+    def search(args):
+        title, exact_title = args.query, args.exact_title
         assert title == "attention is all you need" and exact_title
         return [
             {
@@ -84,7 +85,7 @@ def test_chat_import_by_exact_title(client, monkeypatch):
         assert arxiv_id == "1706.03762v7"
         return pdf_bytes()
 
-    monkeypatch.setattr(chat_import, "paper_search", search)
+    monkeypatch.setattr(chat_import, "search_papers", search)
     monkeypatch.setattr(paper_import, "download_pdf", download)
     headers = auth(client)
     cid = client.post("/api/v1/conversations", headers=headers, json={}).json()["data"]["id"]
@@ -104,7 +105,8 @@ def test_topic_import_continues_after_one_failure(client, monkeypatch):
     from app.core.exceptions import AppError
     from app.services import chat_import
 
-    def search(query, *, limit):
+    def search(args):
+        query, limit = args.query, args.limit
         assert query == '"vision and language navigation"' and limit == 30
         return [
             {"filename": f"VLN paper {i}", "url": f"https://arxiv.org/abs/1706.0000{i}"}
@@ -116,7 +118,7 @@ def test_topic_import_continues_after_one_failure(client, monkeypatch):
             raise AppError(502, "下载失败")
         return pdf_bytes(f"PDF fixture {identifier}")
 
-    monkeypatch.setattr(chat_import, "paper_search", search)
+    monkeypatch.setattr(chat_import, "search_papers", search)
     monkeypatch.setattr(paper_import, "download_pdf", download)
     monkeypatch.setattr(get_settings(), "llm_provider", "deepseek")
     monkeypatch.setattr(

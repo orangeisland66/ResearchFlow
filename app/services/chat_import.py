@@ -8,12 +8,19 @@ import httpx
 from defusedxml.common import DefusedXmlException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from app.agents.tools.paper_search import paper_search
 from app.core.config import get_settings
 from app.core.exceptions import AppError
 from app.repositories.conversation_repo import ConversationRepository
 from app.services.llm_service import LLMService
-from app.services.paper_import import ARXIV_ID, PaperReference, import_paper, reference_from_text
+from app.services.paper_import import ARXIV_ID, PaperReference, reference_from_text
+from app.services.paper_tools import (
+    IMPORT_DESCRIPTION,
+    IMPORT_PAPER,
+    PaperSearchArguments,
+    function_definition,
+    import_document,
+    search_papers,
+)
 from app.services.progress import ProgressReporter
 
 IMPORT_PREFIX = re.compile(r"^(?:/import(?:\s+|$)|(?:你\s*)?(?:请\s*)?(?:帮我\s*)?导入\s*)")
@@ -37,7 +44,7 @@ def import_topic(db, user_id, topic, count, reporter):
         raise AppError(422, "请输入简明的研究方向")
     with reporter.stage("paper_lookup", "搜索 arXiv 候选论文"):
         try:
-            candidates = paper_search(f'"{search_term}"', limit=30)
+            candidates = search_papers(PaperSearchArguments(query=f'"{search_term}"', limit=30))
         except (httpx.HTTPError, ParseError, DefusedXmlException, ValueError) as exc:
             raise AppError(502, "arXiv 论文搜索暂不可用，请稍后重试") from exc
         papers = {}
@@ -97,7 +104,7 @@ def import_topic(db, user_id, topic, count, reporter):
         title = " ".join(papers[arxiv_id]["filename"].split())
         try:
             with reporter.stage(f"paper_import_{index}", f"导入 {index}/{len(selected)} · {title}"):
-                item = import_paper(db, user_id, PaperReference(arxiv_id=arxiv_id))
+                item = import_document(db, user_id, PaperReference(arxiv_id=arxiv_id))
         except AppError as exc:
             lines.append(f"- {title}（{arxiv_id}） · 导入失败，{exc.message}")
             continue
@@ -196,7 +203,7 @@ def resolve_title(question):
     if not normalized or len(title) > 300:
         raise AppError(422, "请输入完整论文标题或 arXiv 编号")
     try:
-        candidates = paper_search(normalized, exact_title=True)
+        candidates = search_papers(PaperSearchArguments(query=normalized, exact_title=True))
     except (httpx.HTTPError, ParseError, DefusedXmlException, ValueError) as exc:
         raise AppError(502, "arXiv 标题查询暂不可用，可稍后重试或输入论文编号") from exc
     matches = set()
@@ -229,11 +236,7 @@ def run_import(db, user_id, request, intent, progress=None):
     call_id = None
     if get_settings().llm_provider == "deepseek":
         with reporter.stage("tool_call", "解析论文导入工具调用"):
-            function = {
-                "name": "import_paper",
-                "description": "将用户指定的一篇 arXiv 论文导入其文献库，保留版本号。",
-                "parameters": PaperReference.model_json_schema(),
-            }
+            function = function_definition(IMPORT_PAPER, IMPORT_DESCRIPTION, PaperReference)
             call = LLMService(user_id).function_call(
                 f"导入 arXiv:{expected.arxiv_id}" if title else request.question, function
             )
@@ -244,7 +247,7 @@ def run_import(db, user_id, request, intent, progress=None):
             if paper != expected:
                 raise AppError(422, "模型选择的编号与输入不符，请重试")
             call_id = call.id
-    result = import_paper(db, user_id, paper, progress)
+    result = import_document(db, user_id, paper, progress)
     doc = result["document"]
     answer = f"论文 {title or expected.arxiv_id} 已在文献库中，可检索 {doc['chunk_count']} 个片段。"
     answer += f" [查看 arXiv 原文]({result['source_url']})"

@@ -1,19 +1,40 @@
 """MCP stdio 入口。凭据由启动进程注入，用户身份由 ResearchFlow API 校验。"""
 
 import os
+from typing import Annotated
 
 import httpx
 from mcp.server.fastmcp import FastMCP
 
 from app.services.paper_import import PaperReference
+from app.services.paper_tools import (
+    IMPORT_DESCRIPTION,
+    IMPORT_PAPER,
+    PAPER_SEARCH,
+    SEARCH_DESCRIPTION,
+    PaperSearchArguments,
+)
 
 server = FastMCP("ResearchFlow")
 
 
-@server.tool()
-async def import_paper(arxiv_id: str) -> dict:
-    """将一篇 arXiv 论文导入当前账户，返回文献 ID、索引状态、片段数和来源地址。"""
+@server.tool(name=IMPORT_PAPER, description=IMPORT_DESCRIPTION)
+async def import_paper(arxiv_id: Annotated[str, PaperReference.model_fields["arxiv_id"]]) -> dict:
     paper = PaperReference(arxiv_id=arxiv_id)
+    return await call_api("/documents/import", paper.model_dump())
+
+
+@server.tool(name=PAPER_SEARCH, description=SEARCH_DESCRIPTION)
+async def paper_search(
+    query: Annotated[str, PaperSearchArguments.model_fields["query"]],
+    limit: Annotated[int, PaperSearchArguments.model_fields["limit"]] = 5,
+    exact_title: bool = False,
+) -> list[dict]:
+    arguments = PaperSearchArguments(query=query, limit=limit, exact_title=exact_title)
+    return await call_api("/papers/search", arguments.model_dump())
+
+
+async def call_api(path, payload):
     token = os.environ.get("RESEARCHFLOW_TOKEN")
     if not token:
         raise ValueError("请在 MCP 客户端环境中配置 RESEARCHFLOW_TOKEN")
@@ -21,9 +42,9 @@ async def import_paper(arxiv_id: str) -> dict:
     async with httpx.AsyncClient(timeout=300) as client:
         try:
             response = await client.post(
-                f"{api}/api/v1/documents/import",
+                f"{api}/api/v1{path}",
                 headers={"Authorization": f"Bearer {token}"},
-                json=paper.model_dump(),
+                json=payload,
             )
         except httpx.HTTPError as exc:
             raise ValueError("无法取得导入结果，请检查 API 连接和文献库状态") from exc

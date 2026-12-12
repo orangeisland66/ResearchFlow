@@ -1,0 +1,8 @@
+{"question":"Transformer 如何根据查询与键的点积给值分配权重？","evidence":{"arXiv-1706.03762v7.pdf":[16]}}
+{"question":"Why does multi-head attention project into multiple representation subspaces?","evidence":{"arXiv-1706.03762v7.pdf":[20]}}
+{"question":"VIL 如何用对比学习减少摄像头视角变化对特征的影响？","evidence":{"arXiv-2507.08831v4.pdf":[1,11,20]}}
+{"question":"What camera variations does the V2-VLNCE evaluation setting introduce?","evidence":{"arXiv-2507.08831v4.pdf":[12]}}
+{"question":"HCSG 怎样利用人体姿态和未来轨迹预测补充语义理解？","evidence":{"arXiv-2605.13321v1.pdf":[12,13]}}
+{"question":"How does HCSG make human-aware states available to the navigation policy?","evidence":{"arXiv-2605.13321v1.pdf":[13]}}
+{"question":"HumanWay 的 PHSR 和 TG-HAP 如何分工？","evidence":{"arXiv-2612.09913v1.pdf":[9,11,20]}}
+{"question":"What gains does HumanWay report on HA-VLNCE val_unseen for success and collisions?","evidence":{"arXiv-2612.09913v1.pdf":[13]}}

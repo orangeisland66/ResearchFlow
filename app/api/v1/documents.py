@@ -1,6 +1,9 @@
 import uuid
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
 
+import httpx
+from defusedxml.common import DefusedXmlException
 from fastapi import APIRouter, Depends, File, Query, UploadFile
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
@@ -16,7 +19,8 @@ from app.repositories.document_repo import DocumentRepository
 from app.schemas.common import ok
 from app.schemas.document import DocumentOut
 from app.services.document_service import DocumentService
-from app.services.paper_import import PaperReference, import_paper
+from app.services.paper_import import PaperReference
+from app.services.paper_tools import PaperSearchArguments, import_document, search_papers
 
 router = APIRouter()
 
@@ -130,4 +134,12 @@ def reindex(document_id: uuid.UUID, user=Depends(current_user), db: Session = De
 
 @router.post("/documents/import", tags=["Documents"])
 def online_import(body: PaperReference, user=Depends(current_user), db: Session = Depends(get_db)):
-    return ok(import_paper(db, user.id, body))
+    return ok(import_document(db, user.id, body))
+
+
+@router.post("/papers/search", tags=["Documents"])
+def online_search(body: PaperSearchArguments, user=Depends(current_user)):
+    try:
+        return ok(search_papers(body))
+    except (httpx.HTTPError, ParseError, DefusedXmlException) as exc:
+        raise AppError(502, "arXiv 论文搜索暂不可用") from exc
