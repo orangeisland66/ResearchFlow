@@ -145,3 +145,18 @@ def test_topic_import_continues_after_one_failure(client, monkeypatch):
     result = response.json()["data"]
     assert len(result["diagnostics"]["papers"]) == 4
     assert "已导入 4/5" in result["answer"] and "1706.00003" in result["answer"]
+
+
+@pytest.mark.parametrize("reply", ['{"action":"analyze","count":null}', "invalid JSON"])
+def test_summary_continues_when_intent_has_invalid_fields(client, monkeypatch, reply):
+    monkeypatch.setattr(get_settings(), "llm_provider", "deepseek")
+    monkeypatch.setattr(LLMService, "chat", lambda *args, **kwargs: reply)
+    headers = auth(client)
+    cid = client.post("/api/v1/conversations", headers=headers, json={}).json()["data"]["id"]
+    result = client.post(
+        "/api/v1/chat",
+        headers=headers,
+        json={"conversation_id": cid, "question": "总结这三篇论文的创新点"},
+    )
+    assert result.status_code == 200
+    assert result.json()["data"]["diagnostics"]["no_results_reason"] == "no_indexed_documents"

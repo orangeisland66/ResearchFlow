@@ -137,35 +137,52 @@ def classify(db, user_id, request, progress=None):
             return ChatIntent(action="import_paper")
         return ChatIntent(action="analyze")
 
-    with ProgressReporter(progress).stage("chat_intent", "识别聊天意图"):
-        messages = [
-            {
-                "role": "system",
-                "content": (
-                    "输出 JSON，字段为 action、target、count。"
-                    "默认 analyze，用于论文问答、总结、对比、讨论如何导入或仅搜索。"
-                    "用户明确要求将一篇论文加入文献库时用 import_paper，target 写原文中的标题或编号，不推测编号。"
-                    "用户明确要求按方向寻找并导入时用 import_topic，target 为主题搜索词（可用英文），"
-                    "count 为请求数量，范围 1 到 10，没指定数量则为 5。"
-                    "当前界面若选择导入，单独的标题或编号即表示导入。"
-                ),
-            },
-            {
-                "role": "user",
-                "content": json.dumps(
-                    {"mode": request.action, "question": request.question}, ensure_ascii=False
-                ),
-            },
-        ]
-        try:
-            intent = ChatIntent.model_validate_json(
-                LLMService(user_id).chat(messages, purpose="chat_intent")
-            )
-        except ValidationError as exc:
-            raise AppError(502, "模型未返回有效的聊天意图，请重试") from exc
-        if intent.action == "import_topic" and not intent.target:
-            raise AppError(422, "请提供要寻找的论文方向")
-        return intent
+    from openai import APIError
+
+    reporter = ProgressReporter(progress)
+    try:
+        with reporter.stage("chat_intent", "识别聊天意图"):
+            messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        '仅输出 JSON 对象。分析示例 {"action":"analyze"}。'
+                        '单篇导入示例 {"action":"import_paper","target":"Attention Is All You Need"}。'
+                        '批量导入示例 {"action":"import_topic","target":"vision and language navigation","count":5}。'
+                        "count 仅用于批量导入，省略无关字段。"
+                        "默认 analyze，用于论文问答、总结、对比、讨论如何导入或仅搜索。"
+                        "用户明确要求将一篇论文加入文献库时用 import_paper，target 写原文中的标题或编号，不推测编号。"
+                        "用户明确要求按方向寻找并导入时用 import_topic，target 为主题搜索词（可用英文），"
+                        "count 为请求数量，范围 1 到 10，没指定数量则为 5。"
+                        "当前界面若选择导入，单独的标题或编号即表示导入。"
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {"mode": request.action, "question": request.question}, ensure_ascii=False
+                    ),
+                },
+            ]
+            raw = LLMService(user_id).chat(messages, purpose="chat_intent")
+            payload = json.loads(raw)
+            if isinstance(payload, dict) and payload.get("action") == "analyze":
+                return ChatIntent(action="analyze")
+            intent = ChatIntent.model_validate(payload)
+            if intent.action == "import_topic" and not intent.target:
+                raise AppError(422, "请提供要寻找的论文方向")
+            return intent
+    except (ValueError, APIError, AppError) as exc:
+        if (
+            request.action == "import_paper"
+            or IMPORT_PREFIX.match(request.question)
+            or TOPIC_IMPORT.fullmatch(request.question)
+        ):
+            if isinstance(exc, AppError) and exc.status == 422:
+                raise
+            raise AppError(502, "暂时无法确认导入意图，请重试") from exc
+        reporter.emit("chat_intent", "completed", "意图识别不可用，按文献问答处理")
+        return ChatIntent(action="analyze")
 
 
 def normalize_title(title):
