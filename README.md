@@ -8,7 +8,7 @@ Vue 3 + Python 科研工作台：管理论文、观察检索过程、追踪研�
 
 ## 本地启动
 
-需要 Python 3.11+、Node 24，以及 Chrome 或 Chromium（用于 PDF）。核心依赖版本记录在 `requirements.lock`，CPU 模型环境版本记录在 `requirements-models.lock`（本次 Python 3.13 实测环境）。在项目根目录运行：
+需要 Python 3.11+、Node 24，以及 Chrome 或 Chromium（用于 PDF）。核心依赖版本记录在 `requirements.lock`，CPU 模型环境版本记录在 `requirements-models.lock`（本次 Python 3.13 实测环境）。在项目根目录运行以下命令。
 
 ```bash
 python -m venv .venv
@@ -18,6 +18,11 @@ pip install -e '.[dev]'
 python -m playwright install --with-deps --only-shell chromium
 test -f .env || cp .env.example .env
 python -m scripts.init_db
+# 如果本机已有项目内的 Node 24，优先把它加入当前终端的 PATH。
+if [ -x .tools/node_modules/.bin/node ]; then
+  export PATH="$PWD/.tools/node_modules/.bin:$PATH"
+fi
+node --version  # 应显示 v24.x
 cd frontend
 npm ci
 npm run build
@@ -27,7 +32,9 @@ uvicorn app.main:app --reload
 
 打开 http://127.0.0.1:8000 操作界面，或 http://127.0.0.1:8000/docs 查看接口。先注册，再创建会话、上传 PDF、提问。Swagger 的 Authorize 输入登录返回的 access_token。
 
-本机已使用用户级 `researchflow.service` 托管服务，避免临时开发进程退出后页面连接被拒绝。运行中的服务可使用以下命令管理：
+如果当前终端仍使用旧版 Node，可用 nvm 在项目根目录执行 `nvm install` 和 `nvm use`，读取项目的 `.nvmrc`。若 `curl -fsS http://127.0.0.1:8000/ready` 返回就绪，直接使用正在运行的服务。重新构建后刷新页面即可。
+
+如果你使用用户级 `researchflow.service` 托管服务，可用以下命令管理。
 
 ```bash
 systemctl --user status researchflow
@@ -139,3 +146,30 @@ docker stop rf-queue-test
 冷缓存下，第一个取得 Redis 锁的请求二次检查缓存，查询数据库并写回。其他请求最多等待约 0.6 秒再检查缓存。Redis 故障或等待超时时，请求直接回源，因此慢查询或缓存故障期间仍可能有多个请求查询数据库。查询向量也复用这套机制，分别用开关和 TTL 控制。可在概览响应头 `X-ResearchFlow-Cache` 查看命中、回源或降级状态。
 
 本地直接启动时两个缓存默认关闭。要单独启用统计缓存，设置 `METRICS_CACHE=true` 和 `QUERY_CACHE_URL` 并重启 API。该地址同时供统计缓存和查询向量缓存使用。建议为每个部署分配独立缓存实例。运行并发回归时，将 `RF_TEST_CACHE_URL` 指向专用测试 Redis，执行 `.venv/bin/pytest -q tests/test_metrics_cache.py tests/test_query_vector_cache.py`。
+
+### 从聊天或 MCP 导入在线论文
+
+在知识问答中发送 `请帮我导入 arXiv:1706.03762v7` 或 `/import 1706.03762v7`。也可以选择输入框上方的“导入论文”，粘贴 arXiv 摘要页、PDF 链接或编号。每次导入一篇，当前支持新版数字编号和明确的版本号。完成后，聊天自动将检索范围切到这篇文献，可直接追问“这篇论文提出了什么方法？”。
+
+DeepSeek 模式下，显式导入触发一次原生 function call，传入工具定义并校验返回的工具名、参数及论文编号。下载地址由服务端根据编号构建。SSE 推送工具调用、下载、索引阶段，导入回执和来源链接保存在对话记录中。离线 Demo 直接解析编号，仍然需要网络下载论文。文件大小、解析限制、用户隔离和 SHA256 去重沿用本地上传流程。关闭页面时，已进入入库阶段的任务可能仍会完成，可在文献库查看。
+
+MCP 使用 stdio，由客户端启动独立进程，并通过已登录用户的 API 导入。先启动 ResearchFlow，通过 `POST /api/v1/auth/login` 获取该用户的 `data.access_token`。在 MCP 客户端中添加下列配置，将路径、API 地址和令牌替换为实际值。令牌到期后重新登录并更新客户端配置。
+
+```json
+{
+  "mcpServers": {
+    "researchflow": {
+      "command": "/absolute/path/to/researchflow/.venv/bin/python",
+      "args": ["-m", "app.paper_mcp"],
+      "env": {
+        "RESEARCHFLOW_API_URL": "http://127.0.0.1:8000",
+        "RESEARCHFLOW_TOKEN": "<用户登录令牌>"
+      }
+    }
+  }
+}
+```
+
+在该虚拟环境执行 `pip install -e .`，这样客户端从其他目录启动也能找到模块。客户端可通过 `tools/list` 发现 `import_paper`，通过 `tools/call` 传入 `{"arxiv_id":"1706.03762v7"}`。这个工具调用认证接口 `POST /api/v1/documents/import`，返回文献 ID、片段数及来源地址。调用方可直接使用该回执，导入过程无需额外的文本生成。
+
+联调记录：在临时 SQLite 库和 Hash Embedding 环境中，MCP SDK 客户端通过 stdio 导入真实论文 `1706.03762v7` 并生成 69 个片段。随后通过真实 DeepSeek function call 导入同一版本，两个入口返回相同的文献 ID，文献库记录数为 1。

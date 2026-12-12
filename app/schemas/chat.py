@@ -22,6 +22,7 @@ class SearchRequest(BaseModel):
 
 
 class ChatRequest(SearchRequest):
+    action: Literal["ask", "import_paper"] = "ask"
     conversation_id: uuid.UUID
 
 

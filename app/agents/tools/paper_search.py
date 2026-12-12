@@ -2,11 +2,14 @@ import httpx
 from defusedxml import ElementTree
 
 
-def paper_search(query):
+def paper_search(query, *, exact_title=False, limit=5):
     """只调用固定 arXiv 地址，不允许模型提供任意 URL。摘要不是全文证据。"""
     response = httpx.get(
         "https://export.arxiv.org/api/query",
-        params={"search_query": "all:" + query, "max_results": 5},
+        params={
+            "search_query": f'ti:"{query}"' if exact_title else "all:" + query,
+            "max_results": limit,
+        },
         timeout=20,
     )
     response.raise_for_status()

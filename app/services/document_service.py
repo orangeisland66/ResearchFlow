@@ -3,7 +3,7 @@ import logging
 import uuid
 from pathlib import Path
 
-from sqlalchemy import delete
+from sqlalchemy import delete, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -30,33 +30,47 @@ class DocumentService:
         if len(content) > self.settings.max_file_size:
             raise AppError(413, "文件过大")
         file_hash = hashlib.sha256(content).hexdigest()
-        if existing := self.repo.by_hash(file_hash):
-            return existing
-        document_id = uuid.uuid4()
-        directory = self.settings.upload_dir.resolve()
-        directory.mkdir(parents=True, exist_ok=True)
-        path = directory / f"{document_id}.pdf"
-        # Windows 和 POSIX 路径都去掉目录信息；实际存储只使用服务端 UUID。
-        filename = Path(filename.replace("\\", "/")).name[:255] or "paper.pdf"
-        document = Document(
-            id=document_id,
-            user_id=self.user_id,
-            filename=filename,
-            file_path=str(path),
-            file_hash=file_hash,
-            status="processing",
-            embedding_model="pending",
-        )
-        self.db.add(document)
-        try:
-            # 先提交状态；解析/模型推理不持有数据库事务。
+        existing = self.repo.by_hash(file_hash)
+        if existing is not None:
+            if existing.status != "failed":
+                return existing
+            document_id = existing.id
+            claimed = self.db.execute(
+                update(Document)
+                .where(Document.id == document_id, Document.status == "failed")
+                .values(status="processing", error=None)
+            ).rowcount
             self.db.commit()
-        except IntegrityError:
-            self.db.rollback()
-            existing = self.repo.by_hash(file_hash)
-            if existing is None:
-                raise
-            return existing
+            document = self.repo.get(document_id)
+            if not claimed:
+                return document
+            path = Path(document.file_path)
+            self.db.commit()
+        else:
+            document_id = uuid.uuid4()
+            directory = self.settings.upload_dir.resolve()
+            directory.mkdir(parents=True, exist_ok=True)
+            path = directory / f"{document_id}.pdf"
+            # 实际存储路径使用服务端 UUID。
+            filename = Path(filename.replace("\\", "/")).name[:255] or "paper.pdf"
+            document = Document(
+                id=document_id,
+                user_id=self.user_id,
+                filename=filename,
+                file_path=str(path),
+                file_hash=file_hash,
+                status="processing",
+                embedding_model="pending",
+            )
+            self.db.add(document)
+            try:
+                self.db.commit()
+            except IntegrityError:
+                self.db.rollback()
+                existing = self.repo.by_hash(file_hash)
+                if existing is None:
+                    raise
+                return existing
         try:
             path.write_bytes(content)
             self._index(document)

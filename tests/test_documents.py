@@ -46,3 +46,28 @@ def test_dedup_and_invalid_pdf(client):
         d["status"] == "failed"
         for d in client.get("/api/v1/documents", headers=headers).json()["data"]
     )
+
+
+def test_failed_upload_can_retry_same_document(client, monkeypatch):
+    from app.core.exceptions import AppError
+    from app.services import document_service
+
+    headers = auth(client)
+    content = pdf_bytes()
+    original = document_service.get_embedding
+
+    def unavailable():
+        raise AppError(503, "BGE 模型暂不可用")
+
+    def upload():
+        return client.post(
+            "/api/v1/documents/upload", headers=headers, files={"file": ("p.pdf", content)}
+        )
+
+    monkeypatch.setattr(document_service, "get_embedding", unavailable)
+    assert upload().status_code == 503
+    failed = client.get("/api/v1/documents", headers=headers).json()["data"][0]
+    monkeypatch.setattr(document_service, "get_embedding", original)
+    recovered = upload().json()["data"]
+    assert recovered["id"] == failed["id"]
+    assert recovered["status"] == "completed"

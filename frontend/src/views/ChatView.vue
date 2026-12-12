@@ -11,7 +11,7 @@ import {
   Copy,
   PanelRightOpen,
 } from "lucide-vue-next";
-import { ElMessage } from "element-plus";
+import { ElMessage, ElRadioButton, ElRadioGroup } from "element-plus";
 import { useWorkspace } from "../stores/workspace";
 import { api, notifyError } from "../lib/api";
 import { stream } from "../lib/sse";
@@ -26,6 +26,7 @@ const ws = useWorkspace(),
   router = useRouter(),
   messages = ref<Message[]>([]),
   question = ref(""),
+  importing = ref(false),
   busy = ref(false),
   loading = ref(false),
   settings = ref(false),
@@ -104,12 +105,24 @@ async function submit(text?: string) {
     const index = messages.value.length - 1;
     controller = new AbortController();
     let completed = false;
+    let importedIds: string[] = [];
     await stream(
       "/chat/stream",
-      { ...ws.payload(q), conversation_id: route.params.id },
+      {
+        ...ws.payload(q),
+        conversation_id: route.params.id,
+        action: importing.value ? "import_paper" : "ask",
+      },
       (event) => {
         if (generation !== navigation) return;
         if (event.kind === "progress") events.value.push(event.data);
+        if (event.kind === "paper_imported") {
+          importedIds = event.data.papers
+            ? event.data.papers.map(
+                (paper: { document: { id: string } }) => paper.document.id,
+              )
+            : [event.data.document.id];
+        }
         if (event.kind === "sources") {
           sources.value = event.data;
           messages.value[index].metadata = {
@@ -132,12 +145,23 @@ async function submit(text?: string) {
       controller.signal,
     );
     if (!completed) messages.value[index].interrupted = true;
+    if (completed && importedIds.length) {
+      importing.value = false;
+      await ws.loadDocuments();
+      if (generation === navigation) {
+        ws.selectedIds = [...new Set(importedIds)];
+        ElMessage.success("已选择导入的论文，可继续提问");
+      }
+    }
     await nextTick();
     bottom.value?.scrollIntoView({ behavior: "smooth" });
   } catch (e) {
     if (generation !== navigation) return;
     const last = messages.value[messages.value.length - 1];
-    if (last?.role === "assistant") last.interrupted = true;
+    if (last?.role === "assistant") {
+      if (e instanceof Error && e.name !== "AbortError") last.error = e.message;
+      else last.interrupted = true;
+    }
     notifyError(e);
   } finally {
     if (generation === navigation) busy.value = false;
@@ -226,15 +250,15 @@ async function copy(text: string) {
             </div>
             <MarkdownContent
               :source-count="message.metadata?.sources?.length || 0"
-              :text="
-                message.content ||
-                (busy ? '正在检索与你的问题相关的证据…' : '回答未完成')
-              "
+              :text="message.content || (busy ? '正在处理请求…' : '回答未完成')"
               @citation="
                 (number) => citation(number, message.metadata?.sources)
               "
             />
-            <p v-if="message.interrupted" class="inline-warning">
+            <p v-if="message.error" class="inline-warning" role="alert">
+              {{ message.error }}
+            </p>
+            <p v-else-if="message.interrupted" class="inline-warning">
               回答已停止或连接中断；未完成的回答不会写入历史，不会自动重新调用模型。
             </p>
             <div
@@ -260,16 +284,31 @@ async function copy(text: string) {
         <div ref="bottom" />
       </div>
       <div class="composer">
+        <ElRadioGroup
+          v-model="importing"
+          class="composer-mode"
+          size="small"
+          :disabled="busy"
+          aria-label="聊天操作"
+        >
+          <ElRadioButton :value="false">知识问答</ElRadioButton>
+          <ElRadioButton :value="true">导入论文</ElRadioButton>
+        </ElRadioGroup>
         <el-input
           v-model="question"
           type="textarea"
           :autosize="{ minRows: 2, maxRows: 6 }"
-          placeholder="提出你的研究问题…"
+          :placeholder="
+            importing ? '输入论文标题、arXiv 编号或链接…' : '提出你的研究问题…'
+          "
           :disabled="busy"
           @keydown.ctrl.enter.prevent="submit()"
         />
         <div class="composer-footer">
-          <span
+          <span v-if="importing"
+            >arXiv · 每次导入一篇 <small>Ctrl + Enter 发送</small></span
+          >
+          <span v-else
             >{{ ws.options.mode.toUpperCase() }} ·
             {{
               ws.selectedIds.length
@@ -287,7 +326,7 @@ async function copy(text: string) {
           ><button
             v-else
             class="send-button"
-            aria-label="发送问题"
+            :aria-label="importing ? '导入论文' : '发送问题'"
             :disabled="!question.trim()"
             @click="submit()"
           >

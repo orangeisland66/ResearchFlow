@@ -74,6 +74,7 @@ export interface Message {
   content: string;
   metadata?: { sources?: Source[]; diagnostics?: Diagnostics };
   interrupted?: boolean;
+  error?: string;
 }
 export interface Task {
   id: string;

@@ -3,6 +3,7 @@ import time
 from app.core.config import get_settings
 from app.models import Message
 from app.repositories.conversation_repo import ConversationRepository
+from app.services import chat_import
 from app.services.context_service import build_context
 from app.services.llm_service import LLMService
 from app.services.retrieval_service import retrieve
@@ -71,7 +72,16 @@ def save_turn(db, request, answer, sources, diagnostics=None):
     db.commit()
 
 
+def import_turn(db, user_id, request, intent, progress=None):
+    result = chat_import.run_import(db, user_id, request, intent, progress)
+    save_turn(db, request, result["answer"], result["sources"], result["diagnostics"])
+    return result
+
+
 def answer(db, user_id, request):
+    intent = chat_import.classify(db, user_id, request)
+    if intent.action != "analyze":
+        return import_turn(db, user_id, request, intent)
     messages, sources, diagnostics = prepare_result(db, user_id, request)
     result = (
         LLMService(user_id).chat(messages)

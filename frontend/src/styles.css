@@ -1193,6 +1193,9 @@ h3 {
   box-shadow: 0 3px 12px #28613a05;
   padding: 12px;
 }
+.composer-mode {
+  margin-bottom: 8px;
+}
 .composer .el-textarea__inner {
   box-shadow: none !important;
   resize: none;

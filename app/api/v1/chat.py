@@ -6,10 +6,9 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db, session_factory
 from app.core.security import current_user
 from app.repositories.conversation_repo import ConversationRepository
-from app.repositories.document_repo import DocumentRepository
 from app.schemas.chat import ChatRequest
 from app.schemas.common import ok
-from app.services import chat_service
+from app.services import chat_import, chat_service
 from app.services.llm_service import LLMService
 from app.services.stream_service import event_response
 
@@ -24,11 +23,22 @@ def chat(body: ChatRequest, user=Depends(current_user), db: Session = Depends(ge
 @router.post("/chat/stream", tags=["RAG"])
 def stream_chat(body: ChatRequest, user=Depends(current_user), db: Session = Depends(get_db)):
     ConversationRepository(db, user.id).get(body.conversation_id)
-    DocumentRepository(db, user.id).validate_scope(body.document_ids)
     user_id = user.id
+    db.close()
 
     def work(emit):
         with session_factory()() as session:
+
+            def progress(data):
+                emit("progress", data)
+
+            intent = chat_import.classify(session, user_id, body, progress)
+            if intent.action != "analyze":
+                result = chat_service.import_turn(session, user_id, body, intent, progress)
+                emit("paper_imported", result["diagnostics"])
+                emit("token", {"text": result["answer"]})
+                emit("done", result)
+                return
             prompts, sources, diagnostics = chat_service.prepare_result(
                 session, user_id, body, lambda data: emit("progress", data)
             )

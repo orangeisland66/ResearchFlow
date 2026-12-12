@@ -1,9 +1,11 @@
 import hashlib
+import logging
 import math
 from functools import lru_cache
 from typing import Protocol
 
 from app.core.config import get_settings
+from app.core.exceptions import AppError
 from app.utils.tokenizer import tokenize
 
 DIMENSION = 1024
@@ -38,11 +40,20 @@ class BGEEmbedding:
         from sentence_transformers import SentenceTransformer
 
         settings = get_settings()
-        self.model = SentenceTransformer(
-            settings.embedding_model,
-            device=settings.model_device,
-            local_files_only=settings.model_local_only,
-        )
+        try:
+            self.model = SentenceTransformer(
+                settings.embedding_model,
+                device=settings.model_device,
+                local_files_only=settings.model_local_only,
+            )
+        except OSError as exc:
+            logging.getLogger(__name__).exception("Embedding model load failed")
+            message = (
+                "无法从本地缓存加载 BGE 模型，请检查模型文件后重试"
+                if settings.model_local_only
+                else "无法加载 BGE 模型，请检查模型文件和下载连接后重试"
+            )
+            raise AppError(503, message) from exc
         if self.model.get_sentence_embedding_dimension() != DIMENSION:
             raise ValueError("Embedding 必须为 1024 维；更换维度需迁移数据库")
         self.identity = f"bge:{settings.embedding_model}:1024"

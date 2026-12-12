@@ -16,6 +16,7 @@ from app.repositories.document_repo import DocumentRepository
 from app.schemas.common import ok
 from app.schemas.document import DocumentOut
 from app.services.document_service import DocumentService
+from app.services.paper_import import PaperReference, import_paper
 
 router = APIRouter()
 
@@ -125,3 +126,8 @@ def reindex(document_id: uuid.UUID, user=Depends(current_user), db: Session = De
     return ok(
         DocumentOut.model_validate(DocumentService(db, user.id).reindex(document_id)).model_dump()
     )
+
+
+@router.post("/documents/import", tags=["Documents"])
+def online_import(body: PaperReference, user=Depends(current_user), db: Session = Depends(get_db)):
+    return ok(import_paper(db, user.id, body))
