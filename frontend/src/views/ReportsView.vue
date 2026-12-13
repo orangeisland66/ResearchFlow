@@ -15,6 +15,7 @@ import { headings } from "../lib/markdown";
 import PageHeading from "../components/PageHeading.vue";
 import ReportDocument from "../components/ReportDocument.vue";
 import SourceList from "../components/SourceList.vue";
+import EvidenceSelection from "../components/EvidenceSelection.vue";
 const route = useRoute(),
   tasks = ref<Task[]>([]),
   task = ref<Task | null>(null),
@@ -164,7 +165,11 @@ function jump(id: string) {
     </p>
     <RouterLink to="/research" class="button primary">创建研究任务</RouterLink>
   </section>
-  <el-drawer v-model="drawer" title="报告引用证据" size="min(570px, 100vw)"
-    ><SourceList :sources="payload.sources || []" :selected="selected"
-  /></el-drawer>
+  <el-drawer v-model="drawer" title="报告引用证据" size="min(570px, 100vw)">
+    <EvidenceSelection
+      v-if="task?.result?.evidence_selection"
+      :selection="task.result.evidence_selection"
+    />
+    <SourceList :sources="payload.sources || []" :selected="selected" />
+  </el-drawer>
 </template>

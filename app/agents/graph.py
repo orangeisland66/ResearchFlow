@@ -15,10 +15,13 @@ from app.schemas.chat import SearchRequest
 from app.schemas.research import Plan, ReportAnalysis, ToolArguments, ToolCall
 from app.services.analysis_service import parse_analysis
 from app.services.chat_service import SYSTEM
+from app.services.context_service import source_context, source_header
+from app.services.evidence_selection import select_evidence
 from app.services.llm_service import LLMService
+from app.services.progress import ProgressReporter
 from app.services.query_service import expand_query
 from app.services.retrieval_service import retrieve
-from app.utils.page_reference import page_reference
+from app.services.vision_service import review_sources
 
 
 @contextmanager
@@ -92,7 +95,19 @@ def build_graph(db, run, saver, progress=None):
         return {"query_expansion": expansion}
 
     def retrieval(state):
-        sources = {s["chunk_id"]: s for s in state.get("sources", []) if s.get("document_id")}
+        previous = state.get("evidence_pool")
+        if previous is None:
+            previous = [[s, 0] for s in state.get("sources", []) if s.get("document_id")]
+        sources = {s["chunk_id"]: (s, score) for s, score in previous}
+        final_request = SearchRequest(
+            question=state["question"],
+            document_ids=request.get("document_ids"),
+            top_k=request.get("top_k", 5),
+            top_k_mode=request.get("top_k_mode", "fixed"),
+            mode=request.get("mode", "hybrid"),
+            rerank=request.get("rerank", True),
+            rerank_candidates=request.get("rerank_candidates", 20),
+        )
         # 已保存的计划可能包含旧的 paper_search 调用。
         calls = [
             ToolCall.model_validate(item)
@@ -104,28 +119,46 @@ def build_graph(db, run, saver, progress=None):
             )
         ]
         for call in calls:
-            query = SearchRequest(
-                question=call.arguments.query,
-                document_ids=request.get("document_ids"),
-                top_k=request.get("top_k", 5),
-                mode=request.get("mode", "hybrid"),
-                rerank=request.get("rerank", True),
-                rerank_candidates=request.get("rerank_candidates", 20),
+            query = final_request.model_copy(
+                update={
+                    "top_k": max(final_request.top_k, 10),
+                    "top_k_mode": "fixed",
+                }
             )
             expansion = dict(state.get("query_expansion", {}))
             expansion["queries"] = (
                 list(dict.fromkeys([call.arguments.query, *expansion.get("queries", [])]))[:3]
                 if request.get("expand_query")
-                else [call.arguments.query]
+                else list(dict.fromkeys([call.arguments.query, state["question"]]))
             )
             result = retrieve(db, run.user_id, query, progress, expansion)
-            for source in result.sources:
-                sources[source["chunk_id"]] = source
-        return {"sources": list(sources.values())[:20], "rounds": state.get("rounds", 0) + 1}
+            for index, source in enumerate(result.sources, 1):
+                key = source["chunk_id"]
+                old_score = sources[key][1] if key in sources else 0
+                sources[key] = (source, old_score + 1 / (60 + index))
+        pool = sorted(sources.values(), key=lambda item: item[1], reverse=True)
+        with ProgressReporter(progress).stage("evidence_selection", "选择报告证据") as counts:
+            selected, selection = select_evidence(pool, final_request, deduplicate_fixed=True)
+            counts.update(completed=len(selected), total=final_request.top_k, selection=selection)
+        vision, cache = review_sources(
+            db, run.user_id, selected, state["question"], progress, state.get("vision_cache")
+        )
+        vision["total_calls"] = (
+            state.get("vision_review", {}).get("total_calls", 0) + vision["calls"]
+        )
+        return {
+            "sources": selected,
+            "evidence_pool": [[source, score] for source, score in pool],
+            "evidence_selection": selection,
+            "vision_review": vision,
+            "vision_cache": cache,
+            "rounds": state.get("rounds", 0) + 1,
+        }
 
     def analysis(state):
         context = "\n\n".join(
-            f"[{i}] {s['filename']}\n{s['content']}" for i, s in enumerate(state["sources"], 1)
+            source_header(s, i) + "\n" + source_context(s)
+            for i, s in enumerate(state["sources"], 1)
         )
         if not context:
             return {
@@ -204,8 +237,7 @@ def build_graph(db, run, saver, progress=None):
 
     def report(state):
         references = "\n".join(
-            f"- [{index}] {source['filename']} · {page_reference(source)}"
-            for index, source in enumerate(state["sources"], 1)
+            "- " + source_header(source, index) for index, source in enumerate(state["sources"], 1)
         )
         papers = len(
             {source.get("document_id") or source["filename"] for source in state["sources"]}

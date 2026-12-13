@@ -44,11 +44,14 @@ export function notifyError(error: unknown) {
   if ((error as Error).name !== "AbortError")
     ElMessage.error((error as Error).message || "操作未完成");
 }
-export async function download(path: string, filename: string) {
+export async function authenticatedBlob(path: string, signal?: AbortSignal) {
   const response = await checked(
-    await fetch(base + path, { headers: authHeaders() }),
+    await fetch(base + path, { headers: authHeaders(), signal }),
   );
-  const url = URL.createObjectURL(await response.blob());
+  return response.blob();
+}
+export async function download(path: string, filename: string) {
+  const url = URL.createObjectURL(await authenticatedBlob(path));
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;

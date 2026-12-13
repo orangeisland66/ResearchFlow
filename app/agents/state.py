@@ -5,6 +5,10 @@ class ResearchState(TypedDict, total=False):
     question: str
     plan: dict
     sources: list[dict]
+    evidence_pool: list[list]
+    evidence_selection: dict
+    vision_cache: dict
+    vision_review: dict
     analysis: str
     analysis_notes: list[str]
     verification: dict

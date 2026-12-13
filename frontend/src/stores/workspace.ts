@@ -10,7 +10,8 @@ export const useWorkspace = defineStore("workspace", () => {
     provider = ref("");
   const options = reactive({
     mode: "hybrid" as Mode,
-    top_k: 5,
+    top_k: 10,
+    top_k_mode: "auto" as "auto" | "fixed",
     rerank: true,
     rerank_candidates: 20,
     expand_query: true,

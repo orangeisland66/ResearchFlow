@@ -5,6 +5,7 @@ import { reactive } from "vue";
 import { openDocument, notifyError, api } from "../lib/api";
 import type { Source, EvidenceContext } from "../types";
 import { renderEvidence } from "../lib/markdown";
+import EvidenceCrop from "./EvidenceCrop.vue";
 defineProps<{
   sources: Source[];
   selected?: number;
@@ -59,13 +60,61 @@ async function toggleContext(source: Source) {
         ><span class="tag">{{
           source.page ? "p. " + pageRange(source.page, source.page_end) : "摘要"
         }}</span>
+        <span v-if="source.evidence_label" class="tag">{{
+          source.evidence_label
+        }}</span>
       </div>
       <p v-if="source.section_path?.length" class="extraction-note">
         {{ source.section_path.join(" › ") }}
       </p>
-      <div class="evidence-text" v-html="renderEvidence(source.content)"></div>
+      <EvidenceCrop
+        v-if="source.document_id && source.crop_id"
+        :source="source"
+      />
+      <template v-if="source.table_rows?.length">
+        <p v-if="source.caption">{{ source.caption }}</p>
+        <div class="evidence-table">
+          <table :aria-label="source.evidence_label || '表格证据'">
+            <thead>
+              <tr v-for="(row, index) in source.table_headers" :key="index">
+                <th v-for="(cell, column) in row" :key="column">{{ cell }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(row, index) in source.table_rows" :key="index">
+                <td v-for="(cell, column) in row" :key="column">{{ cell }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+      <div
+        v-else
+        class="evidence-text"
+        v-html="renderEvidence(source.content)"
+      ></div>
+      <p v-if="source.visual_review?.observation" class="extraction-note">
+        本题视觉复核 · {{ source.visual_review.observation.description }}
+        {{ source.visual_review.observation.trends.join("；") }}
+        <template v-if="source.visual_review.observation.limitations.length">
+          · 不可确认
+          {{ source.visual_review.observation.limitations.join("；") }}
+        </template>
+      </p>
       <p
-        v-if="source.document_id && !source.parser_version"
+        v-else-if="
+          source.visual_review ||
+          (source.vision_status && source.vision_status !== 'completed')
+        "
+        class="extraction-note"
+      >
+        {{
+          source.visual_review ? "本题未获得视觉复核" : "视觉索引描述不可用"
+        }}
+        · 可查看原图核对
+      </p>
+      <p
+        v-if="source.document_id && !source.crop_id && !source.parser_version"
         class="extraction-note"
       >
         旧版解析片段：如出现双栏交错或断行，请在文献库重建索引后重新检索。
@@ -177,3 +226,20 @@ async function toggleContext(source: Source) {
     />
   </div>
 </template>
+
+<style scoped>
+.evidence-table {
+  overflow-x: auto;
+  margin-block: 0.6rem;
+}
+.evidence-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.evidence-table :is(th, td) {
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid currentColor;
+  text-align: start;
+  white-space: nowrap;
+}
+</style>

@@ -28,6 +28,13 @@ class ChunkRepository:
             )
         ).all()
 
+    def visual_candidates(self):
+        return self.db.execute(
+            self.statement.where(
+                DocumentChunk.metadata_json["evidence_type"].as_string().in_(("table", "figure"))
+            ).order_by(DocumentChunk.document_id, DocumentChunk.chunk_index)
+        ).all()
+
     def model_identities(self):
         statement = self.statement.with_only_columns(
             Document.embedding_model, maintain_column_froms=True

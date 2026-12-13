@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EvidenceSelection from "../components/EvidenceSelection.vue";
 import { ref, computed, onUnmounted } from "vue";
 import {
   Search,
@@ -198,6 +199,10 @@ async function run(compare = false) {
     </div>
   </section>
   <section v-if="diagnostics" class="panel">
+    <EvidenceSelection
+      v-if="diagnostics.selection"
+      :selection="diagnostics.selection"
+    />
     <div class="section-title">
       <h2>检索诊断</h2>
       <span class="tag">{{ diagnostics.mode.toUpperCase() }}</span>
@@ -264,6 +269,10 @@ async function run(compare = false) {
         }}
         ms
       </p>
+      <EvidenceSelection
+        v-if="result.diagnostics.selection"
+        :selection="result.diagnostics.selection"
+      />
       <p v-if="result.diagnostics.message" class="inline-warning">
         {{ result.diagnostics.message }}
       </p>

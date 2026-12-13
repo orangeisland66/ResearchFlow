@@ -8,7 +8,7 @@ from app.repositories.document_repo import DocumentRepository
 from app.schemas.chat import SearchRequest
 from app.schemas.common import ok
 from app.services.query_service import expand_query
-from app.services.retrieval_service import retrieve, search
+from app.services.retrieval_service import retrieve
 from app.services.stream_service import event_response
 
 router = APIRouter()
@@ -16,7 +16,11 @@ router = APIRouter()
 
 @router.post("/retrieval/search", tags=["RAG"])
 def retrieval(body: SearchRequest, user=Depends(current_user), db: Session = Depends(get_db)):
-    return ok(search(db, user.id, body))
+    result = retrieve(db, user.id, body)
+    response = ok(result.sources)
+    if "top_k_mode" in body.model_fields_set:
+        response["diagnostics"] = result.diagnostics
+    return response
 
 
 def start_search(body, user_id, compare=False):

@@ -1,0 +1,261 @@
+{
+  "embedding": "bge",
+  "reranker": "bge",
+  "vision_model": "deepseek-flash",
+  "text_model": "deepseek-flash",
+  "visual_index": {
+    "crops": 5,
+    "calls": 5,
+    "statuses": {
+      "completed": 5
+    },
+    "reindex_ms": 5750.74
+  },
+  "results": {
+    "text_fixed": {
+      "target_hit": 0,
+      "evidence_coverage": 0.125,
+      "actual_k": 2,
+      "retrieval_ms": 627.3775,
+      "end_to_end_ms": 1959.9625,
+      "visual_review_calls": 0,
+      "visual_review_ms": 0,
+      "numeric_unit_correct": 0.5,
+      "target_citation_rate": 0,
+      "cases": [
+        {
+          "question": "Which method has the highest success rate in Table 2, and what is its value?",
+          "target_hit": false,
+          "evidence_coverage": 0,
+          "actual_k": 2,
+          "retrieval_ms": 856.33,
+          "end_to_end_ms": 2842.21,
+          "visual_review_calls": 0,
+          "visual_review_ms": 0,
+          "visual_review_statuses": [],
+          "answer": "根据 Table 2，成功率最高的是 **Adaptive** 控制器，其成功率为 **91.5%**（表头单位为 Success rate (%)）[1]。\n\nVALUE: 91.5%",
+          "numeric_unit_correct": true,
+          "target_cited": false
+        },
+        {
+          "question": "What is the latency of the Static method in Table 2?",
+          "target_hit": false,
+          "evidence_coverage": 0,
+          "actual_k": 2,
+          "retrieval_ms": 494.95,
+          "end_to_end_ms": 1381.57,
+          "visual_review_calls": 0,
+          "visual_review_ms": 0,
+          "visual_review_statuses": [],
+          "answer": "根据 Table 2，Static 方法的延迟为 **18 ms** [1]。\n\nVALUE: 18 ms",
+          "numeric_unit_correct": true,
+          "target_cited": false
+        },
+        {
+          "question": "When does the blue curve in Figure 3 begin to decrease?",
+          "target_hit": false,
+          "evidence_coverage": 0,
+          "actual_k": 2,
+          "retrieval_ms": 575.12,
+          "end_to_end_ms": 1593.8,
+          "visual_review_calls": 0,
+          "visual_review_ms": 0,
+          "visual_review_statuses": [],
+          "answer": "The provided evidence does not include a readable Figure 3 showing the blue curve’s time course, legend, or axis values, so the time at which the blue curve begins to decrease cannot be confirmed [1][2].\n\nVALUE: unconfirmed",
+          "numeric_unit_correct": false,
+          "target_cited": false
+        },
+        {
+          "question": "Based on Figure 3 and the text, which controller uses a warm-up phase and when does the curve start to decrease?",
+          "target_hit": false,
+          "evidence_coverage": 0.5,
+          "actual_k": 2,
+          "retrieval_ms": 583.11,
+          "end_to_end_ms": 2022.27,
+          "visual_review_calls": 0,
+          "visual_review_ms": 0,
+          "visual_review_statuses": [],
+          "answer": "The **adaptive controller** uses a warm-up phase [1]. However, the provided evidence does **not** include readable curve data or coordinates from Figure 3, so the time at which the curve starts to decrease cannot be confirmed [1][2].\n\nVALUE: unconfirmed",
+          "numeric_unit_correct": false,
+          "target_cited": false
+        }
+      ]
+    },
+    "visual_fixed": {
+      "target_hit": 1,
+      "evidence_coverage": 1,
+      "actual_k": 7,
+      "retrieval_ms": 4123.0825,
+      "end_to_end_ms": 6745.715,
+      "visual_review_calls": 3,
+      "visual_review_ms": 1455,
+      "numeric_unit_correct": 1,
+      "target_citation_rate": 0.75,
+      "cases": [
+        {
+          "question": "Which method has the highest success rate in Table 2, and what is its value?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 7,
+          "retrieval_ms": 4919.55,
+          "end_to_end_ms": 7616.02,
+          "visual_review_calls": 3,
+          "visual_review_ms": 1493,
+          "visual_review_statuses": [
+            "completed",
+            "invalid_response",
+            "completed",
+            "review_limit",
+            "review_limit"
+          ],
+          "answer": "在 Table 2 中，**Adaptive** 方法的成功率最高，为 **91.5%**（Static 为 73.2%）[1]（第 1 页）。\n\nVALUE: 91.5%",
+          "numeric_unit_correct": true,
+          "target_cited": true
+        },
+        {
+          "question": "What is the latency of the Static method in Table 2?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 7,
+          "retrieval_ms": 3675.3,
+          "end_to_end_ms": 5420.86,
+          "visual_review_calls": 3,
+          "visual_review_ms": 1046,
+          "visual_review_statuses": [
+            "completed",
+            "completed",
+            "completed",
+            "review_limit",
+            "review_limit"
+          ],
+          "answer": "The latency of the Static method in Table 2 is **18 ms** [1].\n\nVALUE: 18 ms",
+          "numeric_unit_correct": true,
+          "target_cited": true
+        },
+        {
+          "question": "When does the blue curve in Figure 3 begin to decrease?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 7,
+          "retrieval_ms": 3651.96,
+          "end_to_end_ms": 6315.29,
+          "visual_review_calls": 3,
+          "visual_review_ms": 1212,
+          "visual_review_statuses": [
+            "completed",
+            "completed",
+            "completed",
+            "review_limit",
+            "review_limit"
+          ],
+          "answer": "The blue “Adaptive” curve begins to decrease after reaching its peak near **6 s** on the time axis [1][2][3]. The exact peak value cannot be read because the vertical axis has no visible scale or units [1][2][3].\n\nVALUE: 6 s (approximately)",
+          "numeric_unit_correct": true,
+          "target_cited": true
+        },
+        {
+          "question": "Based on Figure 3 and the text, which controller uses a warm-up phase and when does the curve start to decrease?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 7,
+          "retrieval_ms": 4245.52,
+          "end_to_end_ms": 7630.69,
+          "visual_review_calls": 3,
+          "visual_review_ms": 2069,
+          "visual_review_statuses": [
+            "completed",
+            "completed",
+            "completed",
+            "review_limit",
+            "review_limit"
+          ],
+          "answer": "Only the **adaptive controller** uses a warm-up phase [1]。Figure 3 中曲线在约 **6 s** 达到峰值后开始下降 [1]。\n\nVALUE: 6 s",
+          "numeric_unit_correct": true,
+          "target_cited": false
+        }
+      ]
+    },
+    "visual_auto": {
+      "target_hit": 1,
+      "evidence_coverage": 1,
+      "actual_k": 3.5,
+      "retrieval_ms": 3897.44,
+      "end_to_end_ms": 6729.32,
+      "visual_review_calls": 2.25,
+      "visual_review_ms": 1388,
+      "numeric_unit_correct": 1,
+      "target_citation_rate": 1,
+      "cases": [
+        {
+          "question": "Which method has the highest success rate in Table 2, and what is its value?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 3,
+          "retrieval_ms": 3869.52,
+          "end_to_end_ms": 6513.36,
+          "visual_review_calls": 2,
+          "visual_review_ms": 1540,
+          "visual_review_statuses": [
+            "completed",
+            "completed"
+          ],
+          "answer": "In Table 2, **Adaptive** has the highest success rate, with a value of **91.5%** [1].\n\nVALUE: 91.5%",
+          "numeric_unit_correct": true,
+          "target_cited": true
+        },
+        {
+          "question": "What is the latency of the Static method in Table 2?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 3,
+          "retrieval_ms": 3847.42,
+          "end_to_end_ms": 5755.78,
+          "visual_review_calls": 2,
+          "visual_review_ms": 1208,
+          "visual_review_statuses": [
+            "completed",
+            "completed"
+          ],
+          "answer": "The Static method in Table 2 has a latency of **18 ms** [1].\n\nVALUE: 18 ms",
+          "numeric_unit_correct": true,
+          "target_cited": true
+        },
+        {
+          "question": "When does the blue curve in Figure 3 begin to decrease?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 2,
+          "retrieval_ms": 3752.59,
+          "end_to_end_ms": 7053.93,
+          "visual_review_calls": 2,
+          "visual_review_ms": 1449,
+          "visual_review_statuses": [
+            "completed",
+            "completed"
+          ],
+          "answer": "The blue “Adaptive” curve in Figure 3 reaches a peak near 6 s and then begins to decrease [1]. Exact values cannot be read because the vertical axis has no scale or units, but the decline starts at the peak near the 6 s tick [1].\n\nVALUE: 6 s",
+          "numeric_unit_correct": true,
+          "target_cited": true
+        },
+        {
+          "question": "Based on Figure 3 and the text, which controller uses a warm-up phase and when does the curve start to decrease?",
+          "target_hit": true,
+          "evidence_coverage": 1,
+          "actual_k": 6,
+          "retrieval_ms": 4120.23,
+          "end_to_end_ms": 7594.21,
+          "visual_review_calls": 3,
+          "visual_review_ms": 1355,
+          "visual_review_statuses": [
+            "completed",
+            "completed",
+            "completed",
+            "review_limit"
+          ],
+          "answer": "The **adaptive controller** is the one described as using a warm-up phase [1]. In Figure 3 (p. 2), the “Adaptive” curve rises to a peak near **6 s** and then begins to decrease after that peak [2]. The exact peak time cannot be read precisely from the plot; it is only identifiable as near 6 s [2].\n\nVALUE: 6 s",
+          "numeric_unit_correct": true,
+          "target_cited": true
+        }
+      ]
+    }
+  }
+}

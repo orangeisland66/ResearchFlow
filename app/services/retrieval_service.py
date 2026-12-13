@@ -10,6 +10,7 @@ from app.core.exceptions import AppError
 from app.repositories.chunk_repo import ChunkRepository
 from app.repositories.document_repo import DocumentRepository
 from app.services.embedding_service import get_embedding
+from app.services.evidence_selection import evidence_matches, requested_figures, select_evidence
 from app.services.progress import ProgressReporter
 from app.services.query_service import expand_query
 from app.services.query_vector_cache import encode_queries
@@ -92,6 +93,7 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
         "configuration": {
             "mode": request.mode,
             "top_k": request.top_k,
+            "top_k_mode": request.top_k_mode,
             "candidate_limit": settings.retrieval_candidates,
             "rerank_requested": request.rerank,
             "rerank_candidates_requested": request.rerank_candidates,
@@ -105,6 +107,9 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
         reason = "empty_scope" if request.document_ids == [] else "no_indexed_documents"
         diagnostics.update(no_results_reason=reason, message=EMPTY_MESSAGES[reason])
         reporter.emit("retrieval", "completed", EMPTY_MESSAGES[reason], completed=0, total=0)
+        with reporter.stage("evidence_selection", "选择证据") as counts:
+            _, diagnostics["selection"] = select_evidence([], request)
+            counts.update(completed=0, total=request.top_k)
         return RetrievalResult([], diagnostics)
     corpus = []
     if request.mode != "dense" or db.bind.dialect.name != "postgresql":
@@ -159,6 +164,18 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
             diagnostics["query_terms"] = list(
                 dict.fromkeys(t for query in queries for t in lexical_tokens(query))
             )[:100]
+    references = requested_figures(request.question)
+    if references:
+        with reporter.stage("figure_retrieval", "匹配指定图表编号") as counts:
+            reference_rows = corpus or repo.visual_candidates()
+            matches = [
+                (row, None)
+                for row in reference_rows
+                if evidence_matches(row[0].metadata_json, references)
+            ]
+            if matches:
+                rankings.append(("figure_reference", matches[: settings.retrieval_candidates]))
+            counts["completed"] = len(matches)
     scores, rows, breakdown = defaultdict(float), {}, defaultdict(dict)
     with reporter.stage("fusion", "合并候选排名") as counts:
         for kind, ranking in rankings:
@@ -170,7 +187,11 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
                 scores[key] += 1 / (60 + position)
                 if raw_score is not None:
                     breakdown[key][kind] = max(breakdown[key].get(kind, float("-inf")), raw_score)
-        keys = sorted(scores, key=scores.get, reverse=True)[: settings.retrieval_candidates]
+        keys = sorted(
+            scores,
+            key=lambda key: (evidence_matches(rows[key][0].metadata_json, references), scores[key]),
+            reverse=True,
+        )[: settings.retrieval_candidates]
         counts["completed"] = len(keys)
     if request.rerank and settings.reranker_provider == "bge" and keys:
         # 先融合，再在明确预算内精排；top_k 是输出数量，不能大于精排数量。
@@ -197,8 +218,8 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
             keys = sorted(keys, key=lambda key: breakdown[key]["reranker"], reverse=True)
             diagnostics["reranker_applied"] = True
             counts.update(completed=len(keys), total=len(keys))
-    sources = []
-    for key in keys[: request.top_k]:
+    candidates = []
+    for key in keys:
         chunk, filename = rows[key]
         score_kind = (
             "reranker"
@@ -207,23 +228,55 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
             if request.mode in {"dense", "bm25"} and len(queries) == 1
             else "rrf"
         )
-        sources.append(
-            dict(
-                chunk_id=key,
-                document_id=str(chunk.document_id),
-                filename=filename,
-                page=chunk.metadata_json.get("page"),
-                page_end=chunk.metadata_json.get("page_end"),
-                section=chunk.section,
-                section_path=chunk.metadata_json.get("section_path"),
-                chunker_version=chunk.metadata_json.get("chunker_version"),
-                content=chunk.content,
-                parser_version=chunk.metadata_json.get("parser_version"),
-                extraction_warnings=chunk.metadata_json.get("extraction_warnings", []),
-                score=scores[key] if score_kind == "rrf" else breakdown[key][score_kind],
-                score_kind=score_kind,
-                scores={"rrf": scores[key], **breakdown[key]},
+        if score_kind != "rrf" and score_kind not in breakdown[key]:
+            score_kind = "rrf"
+        metadata = chunk.metadata_json
+        source = dict(
+            chunk_id=key,
+            document_id=str(chunk.document_id),
+            filename=filename,
+            page=chunk.metadata_json.get("page"),
+            page_end=chunk.metadata_json.get("page_end"),
+            section=chunk.section,
+            section_path=chunk.metadata_json.get("section_path"),
+            chunker_version=chunk.metadata_json.get("chunker_version"),
+            content=chunk.content,
+            parser_version=chunk.metadata_json.get("parser_version"),
+            extraction_warnings=chunk.metadata_json.get("extraction_warnings", []),
+            score=scores[key] if score_kind == "rrf" else breakdown[key][score_kind],
+            score_kind=score_kind,
+            scores={"rrf": scores[key], **breakdown[key]},
+        )
+        source["evidence_type"] = metadata.get("evidence_type", "text")
+        if source["evidence_type"] != "text":
+            source.update(
+                {
+                    name: metadata[name]
+                    for name in (
+                        "evidence_number",
+                        "evidence_label",
+                        "caption",
+                        "crop_box",
+                        "description_source",
+                        "extraction_limited",
+                        "table_headers",
+                        "table_rows",
+                        "table_row_start",
+                        "vision_status",
+                        "visual_observation",
+                        "vision_index_calls",
+                        "vision_index_elapsed_ms",
+                    )
+                    if name in metadata
+                }
             )
+            source["crop_id"] = key
+        selection_score = breakdown[key].get("reranker", scores[key])
+        candidates.append((source, selection_score))
+    with reporter.stage("evidence_selection", "选择证据") as counts:
+        sources, diagnostics["selection"] = select_evidence(candidates, request)
+        counts.update(
+            completed=len(sources), total=request.top_k, selection=diagnostics["selection"]
         )
     if not sources:
         reason = (

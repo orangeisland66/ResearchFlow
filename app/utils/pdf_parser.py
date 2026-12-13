@@ -123,7 +123,7 @@ def extract_page(page) -> str:
     return "\n\n".join(filter(None, map(block_text, extract_blocks(page))))
 
 
-def parse_pdf(path: str, max_pages=500) -> list[Page]:
+def parse_pdf(path: str, max_pages=500, *, allow_empty=False) -> list[Page]:
     """按页保留来源；扫描件需要 OCR，复杂公式仍以原 PDF 为准。"""
     try:
         with pymupdf.open(path) as document:
@@ -162,6 +162,6 @@ def parse_pdf(path: str, max_pages=500) -> list[Page]:
                     )
     except (pymupdf.FileDataError, RuntimeError, ValueError) as exc:
         raise AppError(422, "PDF 内容损坏或无法解析") from exc
-    if not pages:
+    if not pages and not allow_empty:
         raise AppError(422, "PDF 无可提取文本，扫描件需要先进行 OCR")
     return pages

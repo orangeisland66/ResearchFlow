@@ -12,8 +12,10 @@ from app.core.exceptions import AppError
 from app.models import Document, DocumentChunk
 from app.repositories.document_repo import DocumentRepository
 from app.services.embedding_service import get_embedding
+from app.services.vision_service import enrich_index
 from app.utils.chunk_search_text import SEARCH_CONTEXT_VERSION, chunk_search_text
 from app.utils.paper_chunker import CHUNKER_VERSION, chunk_paper
+from app.utils.pdf_evidence import evidence_content, extract_evidence
 from app.utils.pdf_parser import PARSER_VERSION, parse_pdf
 
 logger = logging.getLogger("researchflow.documents")
@@ -91,7 +93,11 @@ class DocumentService:
         return document
 
     def _index(self, document: Document):
-        pages = parse_pdf(document.file_path, self.settings.max_pdf_pages)
+        pages = parse_pdf(document.file_path, self.settings.max_pdf_pages, allow_empty=True)
+        evidence = extract_evidence(document.file_path, self.settings.max_pdf_pages)
+        if not (pages or evidence):
+            raise AppError(422, "PDF 无可提取文本或图表，扫描件需要先进行 OCR")
+        enrich_index(document.file_path, evidence, self.settings)
         embedding = get_embedding()
         warnings_by_page = {page.number: page.warnings for page in pages}
         chunks = []
@@ -103,6 +109,7 @@ class DocumentService:
                     content=chunk.content,
                     section=chunk.section_path[-1][:100] if chunk.section_path else None,
                     metadata_json={
+                        "evidence_type": "text",
                         "page": chunk.page,
                         "page_end": chunk.page_end,
                         "section_path": list(chunk.section_path),
@@ -118,6 +125,16 @@ class DocumentService:
                             )
                         ),
                     },
+                )
+            )
+        for item in evidence:
+            chunks.append(
+                DocumentChunk(
+                    document_id=document.id,
+                    chunk_index=len(chunks),
+                    content=evidence_content(item),
+                    section=item["evidence_label"],
+                    metadata_json=item,
                 )
             )
         # 分批调用模型，避免一次性占用过多推理内存。

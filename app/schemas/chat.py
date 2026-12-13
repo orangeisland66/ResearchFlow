@@ -8,6 +8,7 @@ class SearchRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
     document_ids: list[uuid.UUID] | None = Field(None, max_length=50)
     top_k: int = Field(5, ge=1, le=20)
+    top_k_mode: Literal["fixed", "auto"] = "fixed"
     mode: Literal["dense", "bm25", "hybrid"] = "hybrid"
     rerank: bool = True
     rerank_candidates: int = Field(20, ge=5, le=100)

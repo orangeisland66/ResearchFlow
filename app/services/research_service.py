@@ -66,7 +66,11 @@ def execute_task(run_id, resume=False):
                             {"detail": "等待确认" if node == "__interrupt__" else "节点执行完成"},
                         )
                 snapshot = graph.get_state(config)
-                run.state = dict(snapshot.values)
+                run.state = {
+                    key: value
+                    for key, value in snapshot.values.items()
+                    if key not in {"evidence_pool", "vision_cache"}
+                }
                 run.status = "interrupted" if snapshot.next else "completed"
                 run.error = None
                 if run.status == "completed":
@@ -74,6 +78,8 @@ def execute_task(run_id, resume=False):
                         "report": run.state.get("report", ""),
                         "report_version": 2,
                         "sources": run.state.get("sources", []),
+                        "evidence_selection": run.state.get("evidence_selection"),
+                        "vision_review": run.state.get("vision_review"),
                         "verification": run.state.get("verification", {}),
                         "analysis_notes": run.state.get("analysis_notes", []),
                     }

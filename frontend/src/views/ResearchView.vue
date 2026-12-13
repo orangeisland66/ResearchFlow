@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EvidenceSelection from "../components/EvidenceSelection.vue";
 import { ref, watch, onMounted, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
@@ -216,6 +217,10 @@ async function resume() {
             {{ warning }}
           </p>
         </div>
+        <EvidenceSelection
+          v-if="research.current.state?.evidence_selection"
+          :selection="research.current.state.evidence_selection"
+        />
         <ProgressTimeline
           :events="research.progress"
           :active="research.watching"

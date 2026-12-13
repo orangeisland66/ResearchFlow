@@ -3,9 +3,10 @@ from pathlib import Path
 from xml.etree.ElementTree import ParseError
 
 import httpx
+import pymupdf
 from defusedxml.common import DefusedXmlException
 from fastapi import APIRouter, Depends, File, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -21,6 +22,7 @@ from app.schemas.document import DocumentOut
 from app.services.document_service import DocumentService
 from app.services.paper_import import PaperReference
 from app.services.paper_tools import PaperSearchArguments, import_document, search_papers
+from app.utils.pdf_evidence import render_crop
 
 router = APIRouter()
 
@@ -86,6 +88,24 @@ def download(document_id: uuid.UUID, user=Depends(current_user), db: Session = D
     if not Path(d.file_path).is_file():
         raise AppError(404, "文件不存在")
     return FileResponse(d.file_path, filename=d.filename, media_type="application/pdf")
+
+
+@router.get("/documents/{document_id}/chunks/{chunk_id}/crop", tags=["Documents"])
+def evidence_crop(
+    document_id: uuid.UUID,
+    chunk_id: uuid.UUID,
+    user=Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    document = DocumentRepository(db, user.id).get(document_id)
+    chunk, _ = ChunkRepository(db, user.id).context(document_id, chunk_id, 0)[0]
+    if not chunk.metadata_json.get("crop_box"):
+        raise AppError(404, "证据没有裁剪图")
+    try:
+        png = render_crop(document.file_path, chunk.metadata_json)
+    except (pymupdf.FileDataError, OSError, RuntimeError, ValueError, IndexError) as exc:
+        raise AppError(404, "证据裁剪不可用") from exc
+    return Response(png, media_type="image/png", headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/documents/{document_id}/chunks/{chunk_id}/context", tags=["Documents"])

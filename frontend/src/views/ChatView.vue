@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EvidenceSelection from "../components/EvidenceSelection.vue";
 import { ref, watch, onUnmounted, nextTick } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
@@ -339,6 +340,10 @@ async function copy(text: string) {
   </div>
   <el-drawer v-model="drawer" title="证据与检索过程" size="min(570px, 100vw)"
     ><div v-if="diagnostics" class="diagnostics-summary">
+      <EvidenceSelection
+        v-if="diagnostics.selection"
+        :selection="diagnostics.selection"
+      />
       <p v-if="diagnostics.context">
         模型输入 {{ diagnostics.context.input_characters }} /
         {{ diagnostics.context.limit }} 字符 · 使用

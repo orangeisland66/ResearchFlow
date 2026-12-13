@@ -121,6 +121,11 @@ python -m scripts.evaluate evaluations/dataset.jsonl --user-id 用户UUID
 
 新增接口见[接口与进度协议](docs/接口与进度协议.md)。中英查询扩展默认开启，会为普通检索或问答增加一次轻量模型调用。可在工作台关闭，API 可显式传入 `expand_query: false`。研究任务扩展一次并通过检查点复用；策略对比也复用同一次改写。扩展关闭思考模式并要求 JSON 输出，以降低延迟和避免把关键词列表误解析为多个查询；参数依据 [DeepSeek 官方接口](https://api-docs.deepseek.com/api/create-chat-completion/)。
 
+工作台默认使用动态 Top-K，每次最多返回 10 条证据，可在检索设置切换为固定 Top-K。新上传或重建索引的 PDF 会提取表格和图表。证据卡显示页码、图表编号及裁剪，并可跳转到原 PDF。已有索引可在文献库按需重建。
+
+图表视觉描述和问答复核可选配 OpenAI 兼容视觉服务。在 `.env` 中设置 `VISION_BASE_URL`、`VISION_MODEL`、`VISION_API_KEY`，例如使用 DeepSeek 的 `https://api.deepseek.com` 和 `deepseek-flash`。索引阶段仅发送裁剪与图注。问答和报告复核时也会传入本题。服务未配置或调用失败时，图注、表格原始单元格、页码及裁剪仍可检索。 [DeepSeek 视觉接口](https://api-docs.deepseek.com/guides/vision/)
+
+
 浏览器验收使用独立 SQLite/Demo/Hash 环境，截图不代表真实科研成果。验收文件默认写入 `artifacts/acceptance`，该目录不进入版本库。
 
 ## 当前环境验证

@@ -1,9 +1,14 @@
 import { it, expect, vi, afterEach } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
-const mocks = vi.hoisted(() => ({ api: vi.fn(), openDocument: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  api: vi.fn(),
+  openDocument: vi.fn(),
+  authenticatedBlob: vi.fn(),
+}));
 vi.mock("../src/lib/api", () => ({
   api: mocks.api,
   openDocument: mocks.openDocument,
+  authenticatedBlob: mocks.authenticatedBlob,
   notifyError: vi.fn(),
 }));
 import SourceList from "../src/components/SourceList.vue";
@@ -86,4 +91,46 @@ it("shows a page range and opens the PDF at the starting page", async () => {
   expect(open).toBeDefined();
   await open!.trigger("click");
   expect(mocks.openDocument).toHaveBeenCalledWith("paper-1", 2);
+});
+
+it("loads the authenticated crop and renders table cells with their units", async () => {
+  vi.stubGlobal("URL", {
+    createObjectURL: vi.fn(() => "blob:crop"),
+    revokeObjectURL: vi.fn(),
+  });
+  try {
+    mocks.authenticatedBlob.mockResolvedValue(new Blob());
+    const wrapper = mount(SourceList, {
+      props: {
+        sources: [
+          {
+            ...source,
+            evidence_type: "table",
+            evidence_label: "Table 2",
+            crop_id: "chunk-2",
+            table_headers: [["Method", "Success rate (%)"]],
+            table_rows: [["Adaptive", "91.5"]],
+          },
+        ],
+      },
+      global: { stubs: { "el-empty": true, "el-dialog": true } },
+    });
+    await flushPromises();
+    expect(mocks.authenticatedBlob).toHaveBeenCalledWith(
+      "/documents/paper-1/chunks/chunk-2/crop",
+      expect.any(AbortSignal),
+    );
+    expect(wrapper.get("img").attributes("src")).toBe("blob:crop");
+    expect(wrapper.get("table").text()).toContain("Success rate (%)");
+    expect(wrapper.findAll("td").map((cell) => cell.text())).toEqual([
+      "Adaptive",
+      "91.5",
+    ]);
+    await wrapper.get('button[aria-label="查看原图裁剪"]').trigger("click");
+    expect(wrapper.find("el-dialog-stub").exists()).toBe(true);
+    wrapper.unmount();
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:crop");
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

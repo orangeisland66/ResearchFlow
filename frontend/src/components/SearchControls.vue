@@ -28,9 +28,21 @@ const ws = useWorkspace();
           value="dense" /><el-option label="BM25 · 关键词匹配" value="bm25"
       /></el-select>
     </div>
+    <div>
+      <label>证据选择</label>
+      <el-select
+        v-model="ws.options.top_k_mode"
+        style="width: 100%"
+        aria-label="证据选择"
+      >
+        <el-option label="动态 Top-K" value="auto" />
+        <el-option label="固定 Top-K" value="fixed" />
+      </el-select>
+    </div>
     <div class="control-small">
-      <label>召回条数</label
-      ><el-input-number
+      <label>{{
+        ws.options.top_k_mode === "auto" ? "证据预算" : "召回条数"
+      }}</label><el-input-number
         v-model="ws.options.top_k"
         :min="1"
         :max="20"

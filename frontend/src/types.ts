@@ -1,4 +1,12 @@
 export type Mode = "dense" | "bm25" | "hybrid";
+export type EvidenceType = "text" | "table" | "figure";
+export interface Selection {
+  mode: "fixed" | "auto";
+  requested_limit: number;
+  actual_count: number;
+  stop_reason: string;
+  evidence_counts: Record<EvidenceType, number>;
+}
 export interface Source {
   chunk_id: string;
   document_id: string | null;
@@ -7,6 +15,24 @@ export interface Source {
   page_end?: number | null;
   section_path?: string[] | null;
   content: string;
+  evidence_type?: EvidenceType;
+  evidence_number?: string | null;
+  evidence_label?: string;
+  caption?: string;
+  crop_id?: string;
+  extraction_limited?: boolean;
+  table_headers?: (string | null)[][];
+  table_rows?: (string | null)[][];
+  visual_review?: {
+    status: string;
+    observation?: {
+      description: string;
+      labels: string[];
+      trends: string[];
+      limitations: string[];
+    };
+  };
+  vision_status?: string;
   score?: number;
   score_kind?: "dense" | "bm25" | "rrf" | "reranker";
   scores?: Record<string, number>;
@@ -58,6 +84,7 @@ export interface Diagnostics {
   timings: Record<string, number>;
   reranker_applied: boolean;
   expansion: { model_calls: number; elapsed_ms: number };
+  selection?: Selection;
   configuration?: Record<string, unknown>;
   context?: {
     unit: string;
@@ -90,6 +117,7 @@ export interface Task {
   attempts?: number;
   state?: {
     sources?: Source[];
+    evidence_selection?: Selection;
     plan?: { steps: string[] };
     query_expansion?: {
       queries: string[];
@@ -101,6 +129,7 @@ export interface Task {
   };
   result?: {
     report: string;
+    evidence_selection?: Selection;
     verification?: { citations_valid: boolean; review: string };
   };
   error?: string;
