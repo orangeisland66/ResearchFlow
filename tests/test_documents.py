@@ -71,3 +71,61 @@ def test_failed_upload_can_retry_same_document(client, monkeypatch):
     recovered = upload().json()["data"]
     assert recovered["id"] == failed["id"]
     assert recovered["status"] == "completed"
+
+
+def test_cross_page_index_and_reindex_rollback(client, monkeypatch):
+    import pymupdf
+
+    from app.core.database import session_factory
+    from app.core.exceptions import AppError
+    from app.models import DocumentChunk
+    from app.services import document_service
+
+    headers = auth(client)
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+        page.insert_text((50, 130), "1. Methods", fontsize=12)
+        page.insert_text((50, 160), "Structured retrieval begins on this page.", fontsize=10)
+        page = pdf.new_page()
+        page.insert_text((50, 140), "Structured retrieval continues on page two.", fontsize=10)
+        payload = pdf.tobytes()
+
+    result = client.post(
+        "/api/v1/documents/upload", headers=headers, files={"file": ("sections.pdf", payload)}
+    ).json()["data"]
+    path = "/api/v1/documents/" + result["id"]
+    chunks = client.get(path + "/chunks", headers=headers).json()["data"]
+    assert len(chunks) == 1
+    chunk = chunks[0]
+    assert chunk["metadata"]["chunker_version"] == "sections-v1"
+    assert chunk["metadata"]["section_path"] == ["1. Methods"]
+    context = path + "/chunks/" + chunk["id"] + "/context"
+    hit = client.get(context, headers=headers).json()["data"]["chunks"][0]
+    assert (hit["page"], hit["page_end"]) == (1, 2)
+    sources = client.post(
+        "/api/v1/retrieval/search",
+        headers=headers,
+        json={"question": "Structured retrieval", "mode": "bm25"},
+    ).json()["data"]
+    assert sources[0]["page_end"] == 2
+
+    def unavailable():
+        raise AppError(503, "模型暂不可用")
+
+    with monkeypatch.context() as failed:
+        failed.setattr(document_service, "get_embedding", unavailable)
+        assert client.post(path + "/reindex", headers=headers).status_code == 503
+    assert client.get(path + "/chunks", headers=headers).json()["data"] == chunks
+
+    # 模拟升级前只保存起始页的证据。
+    from uuid import UUID
+
+    with session_factory()() as db:
+        stored = db.get(DocumentChunk, UUID(chunk["id"]))
+        stored.metadata_json = {"page": 1}
+        db.commit()
+    legacy = client.get(context, headers=headers).json()["data"]["chunks"][0]
+    assert legacy["page"] == 1 and legacy["page_end"] is None
+    assert client.post(path + "/reindex", headers=headers).status_code == 200
+    assert client.get(context, headers=headers).status_code == 404
+    assert client.get(path + "/file", headers=headers).content.startswith(b"%PDF")

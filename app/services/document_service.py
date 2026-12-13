@@ -12,8 +12,9 @@ from app.core.exceptions import AppError
 from app.models import Document, DocumentChunk
 from app.repositories.document_repo import DocumentRepository
 from app.services.embedding_service import get_embedding
+from app.utils.chunk_search_text import SEARCH_CONTEXT_VERSION, chunk_search_text
+from app.utils.paper_chunker import CHUNKER_VERSION, chunk_paper
 from app.utils.pdf_parser import PARSER_VERSION, parse_pdf
-from app.utils.text_splitter import guess_section, split_text
 
 logger = logging.getLogger("researchflow.documents")
 
@@ -92,29 +93,40 @@ class DocumentService:
     def _index(self, document: Document):
         pages = parse_pdf(document.file_path, self.settings.max_pdf_pages)
         embedding = get_embedding()
+        warnings_by_page = {page.number: page.warnings for page in pages}
         chunks = []
-        for page in pages:
-            for text in split_text(
-                page.text, self.settings.chunk_size, self.settings.chunk_overlap
-            ):
-                chunks.append(
-                    DocumentChunk(
-                        document_id=document.id,
-                        chunk_index=len(chunks),
-                        content=text,
-                        section=guess_section(page.text),
-                        metadata_json={
-                            "page": page.number,
-                            "parser_version": PARSER_VERSION,
-                            "extraction_warnings": page.warnings,
-                        },
-                    )
+        for chunk in chunk_paper(pages, self.settings.chunk_size, self.settings.chunk_overlap):
+            chunks.append(
+                DocumentChunk(
+                    document_id=document.id,
+                    chunk_index=len(chunks),
+                    content=chunk.content,
+                    section=chunk.section_path[-1][:100] if chunk.section_path else None,
+                    metadata_json={
+                        "page": chunk.page,
+                        "page_end": chunk.page_end,
+                        "section_path": list(chunk.section_path),
+                        "paper_title": chunk.paper_title,
+                        "parser_version": PARSER_VERSION,
+                        "chunker_version": CHUNKER_VERSION,
+                        "search_context_version": SEARCH_CONTEXT_VERSION,
+                        "extraction_warnings": list(
+                            dict.fromkeys(
+                                warning
+                                for number in range(chunk.page, chunk.page_end + 1)
+                                for warning in warnings_by_page.get(number, [])
+                            )
+                        ),
+                    },
                 )
+            )
         # 分批调用模型，避免一次性占用过多推理内存。
         for start in range(0, len(chunks), 32):
             batch = chunks[start : start + 32]
             for chunk, vector in zip(
-                batch, embedding.encode([c.content for c in batch]), strict=True
+                batch,
+                embedding.encode([chunk_search_text(c.content, c.metadata_json) for c in batch]),
+                strict=True,
             ):
                 chunk.embedding = vector
         self.db.add_all(chunks)

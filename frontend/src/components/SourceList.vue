@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { pageRange } from "../lib/pages";
 import { ExternalLink, FileText } from "lucide-vue-next";
 import { reactive } from "vue";
 import { openDocument, notifyError, api } from "../lib/api";
@@ -56,9 +57,12 @@ async function toggleContext(source: Source) {
           :size="16"
         /><strong>{{ source.filename }}</strong
         ><span class="tag">{{
-          source.page ? "p. " + source.page : "摘要"
+          source.page ? "p. " + pageRange(source.page, source.page_end) : "摘要"
         }}</span>
       </div>
+      <p v-if="source.section_path?.length" class="extraction-note">
+        {{ source.section_path.join(" › ") }}
+      </p>
       <div class="evidence-text" v-html="renderEvidence(source.content)"></div>
       <p
         v-if="source.document_id && !source.parser_version"
@@ -156,7 +160,8 @@ async function toggleContext(source: Source) {
         >
           <div class="context-heading">
             {{ chunk.is_match ? "当前命中" : "相邻片段" }} · 第
-            {{ chunk.page || "未知" }} 页 · 片段 {{ chunk.chunk_index + 1 }}
+            {{ chunk.page ? pageRange(chunk.page, chunk.page_end) : "未知" }} 页
+            · 片段 {{ chunk.chunk_index + 1 }}
           </div>
           <div
             class="evidence-text"

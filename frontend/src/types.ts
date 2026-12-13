@@ -4,6 +4,8 @@ export interface Source {
   document_id: string | null;
   filename: string;
   page: number | null;
+  page_end?: number | null;
+  section_path?: string[] | null;
   content: string;
   score?: number;
   score_kind?: "dense" | "bm25" | "rrf" | "reranker";
@@ -20,6 +22,8 @@ export interface EvidenceContext {
     id: string;
     chunk_index: number;
     page: number | null;
+    page_end?: number | null;
+    section_path?: string[] | null;
     content: string;
     is_match: boolean;
   }[];

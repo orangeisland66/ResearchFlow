@@ -109,6 +109,8 @@ def chunk_context(
                     "chunk_index": c.chunk_index,
                     "content": c.content,
                     "page": c.metadata_json.get("page"),
+                    "page_end": c.metadata_json.get("page_end"),
+                    "section_path": c.metadata_json.get("section_path"),
                     "is_match": c.id == chunk_id,
                 }
                 for c, _ in rows

@@ -18,6 +18,7 @@ from app.services.chat_service import SYSTEM
 from app.services.llm_service import LLMService
 from app.services.query_service import expand_query
 from app.services.retrieval_service import retrieve
+from app.utils.page_reference import page_reference
 
 
 @contextmanager
@@ -203,9 +204,8 @@ def build_graph(db, run, saver, progress=None):
 
     def report(state):
         references = "\n".join(
-            f"- [{i}] {source['filename']} · "
-            + (f"第 {source['page']} 页" if source.get("page") else "页码未记录")
-            for i, source in enumerate(state["sources"], 1)
+            f"- [{index}] {source['filename']} · {page_reference(source)}"
+            for index, source in enumerate(state["sources"], 1)
         )
         papers = len(
             {source.get("document_id") or source["filename"] for source in state["sources"]}

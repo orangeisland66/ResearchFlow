@@ -13,7 +13,7 @@ export const useWorkspace = defineStore("workspace", () => {
     top_k: 5,
     rerank: true,
     rerank_candidates: 20,
-    expand_query: false,
+    expand_query: true,
   });
   async function loadDocuments() {
     const result: Document[] = [];

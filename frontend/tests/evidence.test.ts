@@ -1,9 +1,9 @@
 import { it, expect, vi, afterEach } from "vitest";
 import { mount, flushPromises } from "@vue/test-utils";
-const mocks = vi.hoisted(() => ({ api: vi.fn() }));
+const mocks = vi.hoisted(() => ({ api: vi.fn(), openDocument: vi.fn() }));
 vi.mock("../src/lib/api", () => ({
   api: mocks.api,
-  openDocument: vi.fn(),
+  openDocument: mocks.openDocument,
   notifyError: vi.fn(),
 }));
 import SourceList from "../src/components/SourceList.vue";
@@ -68,4 +68,22 @@ it("shows stale evidence errors and allows a manual retry", async () => {
   await wrapper.get('[role="alert"] button').trigger("click");
   await flushPromises();
   expect(mocks.api).toHaveBeenCalledTimes(2);
+});
+
+it("shows a page range and opens the PDF at the starting page", async () => {
+  mocks.openDocument.mockResolvedValue(undefined);
+  const wrapper = mount(SourceList, {
+    props: {
+      sources: [{ ...source, page_end: 3, section_path: ["Methods", "Data"] }],
+    },
+    global: { stubs: { "el-empty": true } },
+  });
+  expect(wrapper.text()).toContain("p. 2–3");
+  expect(wrapper.text()).toContain("Methods › Data");
+  const open = wrapper
+    .findAll("button")
+    .find((button) => button.text().includes("查看原文"));
+  expect(open).toBeDefined();
+  await open!.trigger("click");
+  expect(mocks.openDocument).toHaveBeenCalledWith("paper-1", 2);
 });

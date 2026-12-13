@@ -11,7 +11,7 @@ class SearchRequest(BaseModel):
     mode: Literal["dense", "bm25", "hybrid"] = "hybrid"
     rerank: bool = True
     rerank_candidates: int = Field(20, ge=5, le=100)
-    expand_query: bool = False
+    expand_query: bool = True
 
     @field_validator("question")
     @classmethod

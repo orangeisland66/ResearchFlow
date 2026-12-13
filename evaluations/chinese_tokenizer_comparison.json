@@ -1,0 +1,134 @@
+[
+  {
+    "tokenizer": "character_bigram",
+    "mode": "bm25",
+    "query_language": "all",
+    "questions": 35,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.45714285714285713,
+    "mrr_at_5": 0.3138095238095238,
+    "ndcg_at_5": 0.3493743196236659,
+    "cross_evidence_coverage_at_5": 0.0
+  },
+  {
+    "tokenizer": "character_bigram",
+    "mode": "bm25",
+    "query_language": "zh",
+    "questions": 18,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.16666666666666666,
+    "mrr_at_5": 0.036111111111111115,
+    "ndcg_at_5": 0.06691012069680424,
+    "cross_evidence_coverage_at_5": 0.0
+  },
+  {
+    "tokenizer": "character_bigram",
+    "mode": "bm25",
+    "query_language": "en",
+    "questions": 17,
+    "zero_bm25_candidates": 0,
+    "recall_at_5": 0.7647058823529411,
+    "mrr_at_5": 0.6078431372549019,
+    "ndcg_at_5": 0.6484540596638724,
+    "cross_evidence_coverage_at_5": 0.0
+  },
+  {
+    "tokenizer": "character_bigram",
+    "mode": "hybrid",
+    "query_language": "all",
+    "questions": 35,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.6238095238095238,
+    "mrr_at_5": 0.44142857142857145,
+    "ndcg_at_5": 0.45873227920137805,
+    "cross_evidence_coverage_at_5": 0.2
+  },
+  {
+    "tokenizer": "character_bigram",
+    "mode": "hybrid",
+    "query_language": "zh",
+    "questions": 18,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.5462962962962963,
+    "mrr_at_5": 0.31666666666666665,
+    "ndcg_at_5": 0.31845355295891475,
+    "cross_evidence_coverage_at_5": 0.3333333333333333
+  },
+  {
+    "tokenizer": "character_bigram",
+    "mode": "hybrid",
+    "query_language": "en",
+    "questions": 17,
+    "zero_bm25_candidates": 0,
+    "recall_at_5": 0.7058823529411765,
+    "mrr_at_5": 0.5735294117647058,
+    "ndcg_at_5": 0.6072626952228097,
+    "cross_evidence_coverage_at_5": 0.0
+  },
+  {
+    "tokenizer": "jieba_words",
+    "mode": "bm25",
+    "query_language": "all",
+    "questions": 35,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.45714285714285713,
+    "mrr_at_5": 0.3138095238095238,
+    "ndcg_at_5": 0.3493743196236659,
+    "cross_evidence_coverage_at_5": 0.0
+  },
+  {
+    "tokenizer": "jieba_words",
+    "mode": "bm25",
+    "query_language": "zh",
+    "questions": 18,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.16666666666666666,
+    "mrr_at_5": 0.036111111111111115,
+    "ndcg_at_5": 0.06691012069680424,
+    "cross_evidence_coverage_at_5": 0.0
+  },
+  {
+    "tokenizer": "jieba_words",
+    "mode": "bm25",
+    "query_language": "en",
+    "questions": 17,
+    "zero_bm25_candidates": 0,
+    "recall_at_5": 0.7647058823529411,
+    "mrr_at_5": 0.6078431372549019,
+    "ndcg_at_5": 0.6484540596638724,
+    "cross_evidence_coverage_at_5": 0.0
+  },
+  {
+    "tokenizer": "jieba_words",
+    "mode": "hybrid",
+    "query_language": "all",
+    "questions": 35,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.6238095238095238,
+    "mrr_at_5": 0.44142857142857145,
+    "ndcg_at_5": 0.45873227920137805,
+    "cross_evidence_coverage_at_5": 0.2
+  },
+  {
+    "tokenizer": "jieba_words",
+    "mode": "hybrid",
+    "query_language": "zh",
+    "questions": 18,
+    "zero_bm25_candidates": 4,
+    "recall_at_5": 0.5462962962962963,
+    "mrr_at_5": 0.31666666666666665,
+    "ndcg_at_5": 0.31845355295891475,
+    "cross_evidence_coverage_at_5": 0.3333333333333333
+  },
+  {
+    "tokenizer": "jieba_words",
+    "mode": "hybrid",
+    "query_language": "en",
+    "questions": 17,
+    "zero_bm25_candidates": 0,
+    "recall_at_5": 0.7058823529411765,
+    "mrr_at_5": 0.5735294117647058,
+    "ndcg_at_5": 0.6072626952228097,
+    "cross_evidence_coverage_at_5": 0.0
+  }
+]

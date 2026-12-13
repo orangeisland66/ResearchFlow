@@ -38,3 +38,30 @@ def guess_section(text: str) -> str | None:
         text,
     )
     return match.group(1)[:100] if match else None
+
+
+def iter_windows(text: str, chunk_size: int, overlap: int):
+    """返回段落内的半开区间，保留偏移以便测试覆盖和边界。"""
+    if not 0 <= overlap < chunk_size:
+        raise ValueError("需要 chunk_size > overlap >= 0")
+    start = previous_end = 0
+    while start < len(text):
+        end = min(start + chunk_size, len(text))
+        if end < len(text):
+            minimum = max(start + chunk_size // 2, previous_end)
+            tail = text[minimum:end]
+            sentences = list(re.finditer(r"[。！？!?]|\.(?=\s)|\n", tail))
+            breaks = sentences or list(re.finditer(r"[\s，、；：,;:]", tail))
+            if breaks:
+                end = minimum + breaks[-1].end()
+        yield start, end
+        if end == len(text):
+            break
+        next_start = max(start + 1, end - overlap)
+        while (
+            next_start < end
+            and re.fullmatch(r"[A-Za-z0-9]", text[next_start - 1])
+            and re.fullmatch(r"[A-Za-z0-9]", text[next_start])
+        ):
+            next_start += 1
+        previous_end, start = end, next_start

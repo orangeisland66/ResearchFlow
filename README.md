@@ -119,7 +119,7 @@ python -m scripts.evaluate evaluations/dataset.jsonl --user-id 用户UUID
 
 核验节点的引用范围检查和模型审阅不能保证结论事实正确。SSE 任务流支持 after 游标重连；聊天中途断开不保存完整回答。报告 PDF 使用独立 Chromium 打印入口与 Vue 共享组件，单进程限制同时一个导出。Langfuse 通过可选 SDK 启用，不默认发送论文和提示词正文。Dense 和 Hybrid 在文档权限校验后可复用查询向量。Compose 默认使用独立的 64 MB Redis 缓存实例，使用 allkeys-lru 淘汰缓存，Celery 队列继续使用启用 AOF 的 Redis 实例。
 
-新增接口见[接口与进度协议](docs/接口与进度协议.md)。查询扩展开关默认关闭；开启会为普通检索或问答增加一次轻量模型调用。研究任务扩展一次并通过检查点复用；策略对比也复用同一次改写。扩展关闭思考模式并要求 JSON 输出，以降低延迟和避免把关键词列表误解析为多个查询；参数依据 [DeepSeek 官方接口](https://api-docs.deepseek.com/api/create-chat-completion/)。
+新增接口见[接口与进度协议](docs/接口与进度协议.md)。中英查询扩展默认开启，会为普通检索或问答增加一次轻量模型调用。可在工作台关闭，API 可显式传入 `expand_query: false`。研究任务扩展一次并通过检查点复用；策略对比也复用同一次改写。扩展关闭思考模式并要求 JSON 输出，以降低延迟和避免把关键词列表误解析为多个查询；参数依据 [DeepSeek 官方接口](https://api-docs.deepseek.com/api/create-chat-completion/)。
 
 浏览器验收使用独立 SQLite/Demo/Hash 环境，截图不代表真实科研成果。验收文件默认写入 `artifacts/acceptance`，该目录不进入版本库。
 
@@ -181,3 +181,13 @@ MCP 使用 stdio，由客户端启动独立进程，并通过已登录用户的 
 DeepSeek 模式下，模型通过 Function Calling 生成 `paper_search` 参数，后端使用 Pydantic 校验，再由 MCP Client 启动 stdio 子进程并调用 FastMCP Server。该子进程调用共享论文搜索工具查询公开 arXiv。Demo 模式支持 `/search`，由代码构造参数并通过 MCP 执行。聊天的下载与索引由认证后的应用服务处理。
 
 研究报告的 LangGraph 计划仅提供 `knowledge_search`，基于当前账户下已索引的论文检索证据。如果需要新论文，可以先从聊天搜索并导入，再选择文献生成报告。
+
+### 章节感知切片
+
+新上传和文献库的「重建索引」默认使用 `sections-v1`。解析先按 PDF 阅读顺序识别标题、章节和段落，再在同一章节内按长度组块。超长段落在句末或词边界优先截断。默认每段证据最多 800 字符，窗口重叠最多 120 字符，同一片段最多覆盖相邻两页。证据卡与报告显示页码范围，点击原文定位到起始页。
+
+已有文献可以逐篇重建。重建失败会保留原索引。旧报告中的证据正文和起始页保存在原报告中，仍可据此打开论文。对照评估的口径与复现命令见 `evaluations/README.md`。
+
+向量和 BM25 索引会纳入识别出的论文标题与章节路径。证据仍保存并展示原文正文。新上传与重建索引会启用这项改进，已有索引在重建前沿用建立时的检索文本。检索质量消融见 `evaluations/README.md`。
+
+BM25 在检索时对查询和候选正文使用同一套 Jieba 中文词级分词，内置少量科研术语和中文停用词。已有文献无需重建索引即可使用新版 BM25 分词。

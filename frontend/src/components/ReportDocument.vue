@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { pageRange } from "../lib/pages";
 import { computed, nextTick, ref, watch } from "vue";
 import MarkdownContent from "./MarkdownContent.vue";
 import type { ReportPayload } from "../types";
@@ -53,8 +54,12 @@ watch(
         <b>[{{ index + 1 }}]</b>
         <div>
           <strong>{{ source.filename }}</strong><span
-            >{{ source.page ? "第 " + source.page + " 页" : "外部摘要" }} ·
-            {{ source.content.slice(0, 180)
+            >{{
+              source.page
+                ? "第 " + pageRange(source.page, source.page_end) + " 页"
+                : "外部摘要"
+            }}
+            · {{ source.content.slice(0, 180)
             }}{{ source.content.length > 180 ? "…" : "" }}</span
           >
         </div>

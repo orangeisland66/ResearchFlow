@@ -1,0 +1,80 @@
+[
+  {
+    "chunker": "legacy",
+    "mode": "dense",
+    "questions": 35,
+    "chunks": 365,
+    "evidence_anchors": 62,
+    "mapped_anchors": 62,
+    "cross_evidence_coverage_at_5": 0.4,
+    "mean_latency_ms": 166.28877005717055,
+    "mrr_at_5": 0.4780952380952381,
+    "ndcg_at_5": 0.44414128959991767,
+    "recall_at_5": 0.6071428571428571
+  },
+  {
+    "chunker": "legacy",
+    "mode": "bm25",
+    "questions": 35,
+    "chunks": 365,
+    "evidence_anchors": 62,
+    "mapped_anchors": 62,
+    "cross_evidence_coverage_at_5": 0.3,
+    "mean_latency_ms": 95.9371434571949,
+    "mrr_at_5": 0.46904761904761905,
+    "ndcg_at_5": 0.438055318927778,
+    "recall_at_5": 0.5142857142857142
+  },
+  {
+    "chunker": "legacy",
+    "mode": "hybrid",
+    "questions": 35,
+    "chunks": 365,
+    "evidence_anchors": 62,
+    "mapped_anchors": 62,
+    "cross_evidence_coverage_at_5": 0.2,
+    "mean_latency_ms": 175.8106580571101,
+    "mrr_at_5": 0.5047619047619047,
+    "ndcg_at_5": 0.45803269904061267,
+    "recall_at_5": 0.5595238095238095
+  },
+  {
+    "chunker": "sections",
+    "mode": "dense",
+    "questions": 35,
+    "chunks": 387,
+    "evidence_anchors": 62,
+    "mapped_anchors": 57,
+    "cross_evidence_coverage_at_5": 0.3,
+    "mean_latency_ms": 172.3283425998878,
+    "mrr_at_5": 0.4119047619047619,
+    "ndcg_at_5": 0.3539055037166141,
+    "recall_at_5": 0.45476190476190476
+  },
+  {
+    "chunker": "sections",
+    "mode": "bm25",
+    "questions": 35,
+    "chunks": 387,
+    "evidence_anchors": 62,
+    "mapped_anchors": 57,
+    "cross_evidence_coverage_at_5": 0.0,
+    "mean_latency_ms": 110.45919219998594,
+    "mrr_at_5": 0.30476190476190473,
+    "ndcg_at_5": 0.30890042848844557,
+    "recall_at_5": 0.35714285714285715
+  },
+  {
+    "chunker": "sections",
+    "mode": "hybrid",
+    "questions": 35,
+    "chunks": 387,
+    "evidence_anchors": 62,
+    "mapped_anchors": 57,
+    "cross_evidence_coverage_at_5": 0.3,
+    "mean_latency_ms": 199.79406857135993,
+    "mrr_at_5": 0.3780952380952381,
+    "ndcg_at_5": 0.3522347158259935,
+    "recall_at_5": 0.430952380952381
+  }
+]

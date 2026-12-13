@@ -73,7 +73,9 @@ def main():
                 result = retrieve(
                     db,
                     args.user_id,
-                    SearchRequest(question=sample["question"], mode=mode, rerank=rerank),
+                    SearchRequest(
+                        question=sample["question"], mode=mode, rerank=rerank, expand_query=False
+                    ),
                 )
                 latencies.append((time.perf_counter() - start) * 1000)
                 hits = result.sources

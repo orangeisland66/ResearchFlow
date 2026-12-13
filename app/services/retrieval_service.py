@@ -13,7 +13,8 @@ from app.services.embedding_service import get_embedding
 from app.services.progress import ProgressReporter
 from app.services.query_service import expand_query
 from app.services.query_vector_cache import encode_queries
-from app.utils.tokenizer import tokenize
+from app.utils.chunk_search_text import chunk_search_text
+from app.utils.lexical_tokenizer import lexical_tokens
 
 
 @lru_cache
@@ -43,10 +44,13 @@ EMPTY_MESSAGES = {
 
 
 def bm25_ranking(corpus, question, limit):
-    tokens = [Counter(tokenize(chunk.content)) for chunk, _ in corpus]
+    tokens = [
+        Counter(lexical_tokens(chunk_search_text(chunk.content, chunk.metadata_json)))
+        for chunk, _ in corpus
+    ]
     lengths = [sum(t.values()) for t in tokens]
     average = sum(lengths) / max(len(lengths), 1) or 1
-    query = set(tokenize(question))
+    query = set(lexical_tokens(question))
     frequency = {word: sum(word in t for t in tokens) for word in query}
     values = []
     # k1 控制词频饱和，b 控制片段长度惩罚。
@@ -153,7 +157,7 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
                 rankings.append(("bm25", ranked))
             counts["completed"] = sum(len(rows) for kind, rows in rankings if kind == "bm25")
             diagnostics["query_terms"] = list(
-                dict.fromkeys(t for query in queries for t in tokenize(query))
+                dict.fromkeys(t for query in queries for t in lexical_tokens(query))
             )[:100]
     scores, rows, breakdown = defaultdict(float), {}, defaultdict(dict)
     with reporter.stage("fusion", "合并候选排名") as counts:
@@ -209,7 +213,10 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
                 document_id=str(chunk.document_id),
                 filename=filename,
                 page=chunk.metadata_json.get("page"),
+                page_end=chunk.metadata_json.get("page_end"),
                 section=chunk.section,
+                section_path=chunk.metadata_json.get("section_path"),
+                chunker_version=chunk.metadata_json.get("chunker_version"),
                 content=chunk.content,
                 parser_version=chunk.metadata_json.get("parser_version"),
                 extraction_warnings=chunk.metadata_json.get("extraction_warnings", []),
@@ -220,7 +227,9 @@ def retrieve(db, user_id, request, progress=None, expansion=None):
         )
     if not sources:
         reason = (
-            "empty_query_terms" if not any(tokenize(q) for q in queries) else "no_keyword_overlap"
+            "empty_query_terms"
+            if not any(lexical_tokens(q) for q in queries)
+            else "no_keyword_overlap"
         )
         diagnostics.update(no_results_reason=reason, message=EMPTY_MESSAGES[reason])
     reporter.emit("retrieval", "completed", f"召回 {len(sources)} 条证据", completed=len(sources))

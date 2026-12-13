@@ -150,7 +150,7 @@ async function run(compare = false) {
       <span class="muted">{{
         ws.options.expand_query
           ? "会增加一次可追踪的关键词扩展调用"
-          : "默认不改写问题，可选开启中英查询扩展"
+          : "中英查询扩展已关闭，将使用原问题"
       }}</span><el-button v-if="busy" @click="controller.abort()"
         ><Square :size="14" />停止查看</el-button
       ><el-button :disabled="busy || !question.trim()" @click="run(true)"

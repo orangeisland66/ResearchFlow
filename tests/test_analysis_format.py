@@ -73,7 +73,12 @@ def test_analysis_failure_explains_fields_and_resumes_without_retrieval(client, 
     created = client.post(
         "/api/v1/research/tasks",
         headers=headers,
-        json={"conversation_id": cid, "question": "medical", "rerank": False},
+        json={
+            "conversation_id": cid,
+            "question": "medical",
+            "rerank": False,
+            "expand_query": False,
+        },
     )
     path = "/api/v1/research/tasks/" + created.json()["data"]["task_id"]
     failed = client.get(path, headers=headers).json()["data"]

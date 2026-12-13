@@ -1,0 +1,2762 @@
+{
+  "documents": 15,
+  "chunks": 387,
+  "questions": 35,
+  "model": "deepseek-flash",
+  "expanded_questions": 34,
+  "model_calls": 35,
+  "mean_expansion_ms": 624.3714285714286,
+  "expansions": [
+    {
+      "queries": [
+        "R2R 最初提供了什么基准，环境来自哪里？",
+        "R2R benchmark initial Room-to-Room dataset environment Matterport3D simulator",
+        "R2R 基准 初始 环境 Matterport3D 模拟器"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 993
+    },
+    {
+      "queries": [
+        "How does the Matterport3D simulator expose nearby navigation options to the agent?",
+        "Matterport3D simulator nearby navigation options agent observation connectivity graph",
+        "Matterport3D 模拟器 邻近 导航 选项 智能体 观测 连通图"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 916
+    },
+    {
+      "queries": [
+        "Speaker-Follower 的 speaker 怎么扩充训练语料？",
+        "Speaker-Follower speaker training corpus expansion data augmentation",
+        "Speaker-Follower speaker 训练语料 扩充 数据增强"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 908
+    },
+    {
+      "queries": [
+        "During pragmatic inference, how does the speaker evaluate candidate action sequences?",
+        "pragmatic inference speaker evaluation candidate action sequences",
+        "语用推理 说话者 评估 候选 动作 序列"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 898
+    },
+    {
+      "queries": [
+        "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？",
+        "environment feature dropout unseen scene simulation path instruction synthesis",
+        "环境特征 丢弃 未见场景 模拟 路径 指令 合成"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 416
+    },
+    {
+      "queries": [
+        "What are the two main ingredients of EnvDrop's augmentation pipeline?",
+        "EnvDrop augmentation pipeline two main ingredients environment dropout",
+        "EnvDrop 增强 流程 两个 主要 组成部分 环境 dropout"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 422
+    },
+    {
+      "queries": [
+        "Beyond the Nav-Graph 把哪些离散导航假设移除了？",
+        "Beyond the Nav-Graph discrete navigation assumptions removed continuous navigation",
+        "Beyond the Nav-Graph 离散 导航 假设 移除 连续 导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 394
+    },
+    {
+      "queries": [
+        "How does moving to continuous environments affect absolute navigation performance?",
+        "continuous environments absolute navigation performance spatial representation robot navigation",
+        "连续环境 绝对导航 性能 空间表征 机器人导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 404
+    },
+    {
+      "queries": [
+        "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？",
+        "VLN-BERT cross-modal history state partial observability vision-and-language navigation",
+        "VLN-BERT 跨模态 历史状态 部分可观测性 视觉语言导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 691
+    },
+    {
+      "queries": [
+        "On which two benchmarks did the recurrent navigation BERT evaluate its method?",
+        "recurrent navigation BERT benchmarks evaluation",
+        "循环导航 BERT 基准 评估"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 524
+    },
+    {
+      "queries": [
+        "HAMT 怎样把长历史纳入导航决策？",
+        "HAMT long history navigation decision transformer hierarchical memory"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 322
+    },
+    {
+      "queries": [
+        "Which proxy tasks does HAMT use before reinforcement learning?",
+        "HAMT proxy tasks before reinforcement learning HAMT pretraining",
+        "HAMT 强化学习 前置 代理任务 预训练"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 550
+    },
+    {
+      "queries": [
+        "DUET 如何结合全局图规划与局部的跨模态理解？",
+        "DUET global graph planning local cross-modal understanding",
+        "DUET 全局图规划 局部跨模态理解"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 453
+    },
+    {
+      "queries": [
+        "Which goal-oriented VLN benchmarks does DUET improve on?",
+        "DUET goal-oriented VLN benchmarks improved performance",
+        "DUET 目标导向 VLN 基准 性能提升"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 401
+    },
+    {
+      "queries": [
+        "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？",
+        "discrete action agent continuous environment reachable position prediction transfer",
+        "离散动作 代理 连续环境 可达位置 预测 迁移"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 490
+    },
+    {
+      "queries": [
+        "How is the candidate waypoint predictor trained using Matterport3D?",
+        "Matterport3D candidate waypoint predictor training",
+        "Matterport3D 候选航点 预测器 训练"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 731
+    },
+    {
+      "queries": [
+        "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？",
+        "ScaleVLN scene libraries synthetic instruction trajectory pairs",
+        "ScaleVLN 场景库 合成 指令 轨迹 对"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 432
+    },
+    {
+      "queries": [
+        "What seen versus unseen generalization gap is reported by ScaleVLN?",
+        "ScaleVLN seen unseen generalization gap vision-and-language navigation",
+        "ScaleVLN 已见 未见 泛化差距 视觉语言导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 362
+    },
+    {
+      "queries": [
+        "哪种方法把全景图转换成文字，再让语言模型选动作？",
+        "panoramic image to text description language model action selection embodied navigation",
+        "全景图 转文字 语言模型 动作选择 具身导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 431
+    },
+    {
+      "queries": [
+        "How few expert trajectories were used in LangNav's low-data evaluation?",
+        "LangNav low-data evaluation few expert trajectories navigation",
+        "LangNav 低数据 评估 少量 专家 轨迹 导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 487
+    },
+    {
+      "queries": [
+        "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？",
+        "RAM retrieval-augmented multimodal LLM rewrite observation instruction without new simulated scenarios",
+        "RAM 检索增强 多模态大模型 改写 观察 指令 不依赖 新模拟场景"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 476
+    },
+    {
+      "queries": [
+        "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?",
+        "Observation-Contrast Instruction Rewriting instruction alignment new observations",
+        "观察对比 指令重写 指令对齐 新观察"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 327
+    },
+    {
+      "queries": [
+        "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？",
+        "FCA-NIG object landmarks sub-instructions trajectory segments association",
+        "FCA-NIG 物体地标 子指令 轨迹片段 关联"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 425
+    },
+    {
+      "queries": [
+        "Which VLN agents benefit from training on FCA-R2R?",
+        "VLN agents FCA-R2R training benefits vision-and-language navigation",
+        "VLN 智能体 FCA-R2R 训练 受益 视觉语言导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 397
+    },
+    {
+      "queries": [
+        "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？",
+        "contrastive learning teacher student training navigation model camera viewpoint adaptation",
+        "对比学习 教师学生 训练 导航模型 相机视角 适应"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 510
+    },
+    {
+      "queries": [
+        "What camera variations does V2-VLNCE introduce?"
+      ],
+      "warnings": [
+        "查询扩展未成功，已保留原始问题；可手动修改关键词。"
+      ],
+      "model_calls": 1,
+      "elapsed_ms": 5070
+    },
+    {
+      "queries": [
+        "HCSG 如何结合对人体的几何预测和活动语义？",
+        "HCSG human geometry prediction activity semantics integration",
+        "HCSG 人体 几何 预测 活动 语义 结合"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 370
+    },
+    {
+      "queries": [
+        "What success and collision rate changes does HCSG report?",
+        "HCSG success rate collision rate changes",
+        "HCSG 成功率 碰撞率 变化"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 333
+    },
+    {
+      "queries": [
+        "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？",
+        "HumanWay human-centric candidate navigation points generation trajectory planning",
+        "HumanWay 以人为中心 候选导航点 生成 轨迹规划"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 331
+    },
+    {
+      "queries": [
+        "What improvements in success and collisions does HumanWay report on HA-VLNCE?",
+        "HumanWay HA-VLNCE success rate collision rate improvements",
+        "HumanWay HA-VLNCE 成功率 碰撞率 改进"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 501
+    },
+    {
+      "queries": [
+        "比较 RecBERT 和 HAMT 对导航历史的表示方式。",
+        "RecBERT HAMT navigation history representation comparison",
+        "RecBERT HAMT 导航历史 表示 比较"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 304
+    },
+    {
+      "queries": [
+        "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?",
+        "Speaker-Follower EnvDrop synthetic navigation supervision differences",
+        "Speaker-Follower EnvDrop 合成 导航 监督 差异"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 359
+    },
+    {
+      "queries": [
+        "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。",
+        "Beyond the Nav-Graph continuous action candidate waypoint discrete continuous gap navigation",
+        "Beyond the Nav-Graph 连续动作 候选航点 离散 连续 差距 导航"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 419
+    },
+    {
+      "queries": [
+        "Compare the data sources and generation procedures of ScaleVLN and RAM.",
+        "ScaleVLN RAM data sources generation procedures comparison",
+        "ScaleVLN RAM 数据来源 生成过程 比较"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 355
+    },
+    {
+      "queries": [
+        "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。",
+        "HCSG HumanWay human semantics future motion navigation comparison",
+        "HCSG HumanWay 人体语义 未来运动 导航 对比"
+      ],
+      "warnings": [],
+      "model_calls": 1,
+      "elapsed_ms": 451
+    }
+  ],
+  "summary": [
+    {
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "query_language": "all",
+      "questions": 35,
+      "zero_bm25_candidates": 4,
+      "recall_at_5": 0.45714285714285713,
+      "mrr_at_5": 0.3138095238095238,
+      "ndcg_at_5": 0.3493743196236659,
+      "cross_evidence_coverage_at_5": 0.0,
+      "retrieval_ms": 104.22083571424342
+    },
+    {
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "query_language": "zh_or_mixed",
+      "questions": 18,
+      "zero_bm25_candidates": 4,
+      "recall_at_5": 0.16666666666666666,
+      "mrr_at_5": 0.036111111111111115,
+      "ndcg_at_5": 0.06691012069680424,
+      "cross_evidence_coverage_at_5": 0.0,
+      "retrieval_ms": 103.97027605550748
+    },
+    {
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "query_language": "en",
+      "questions": 17,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.7647058823529411,
+      "mrr_at_5": 0.6078431372549019,
+      "ndcg_at_5": 0.6484540596638724,
+      "cross_evidence_coverage_at_5": 0.0,
+      "retrieval_ms": 104.4861341764344
+    },
+    {
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "query_language": "all",
+      "questions": 35,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.5523809523809524,
+      "mrr_at_5": 0.40095238095238095,
+      "ndcg_at_5": 0.41769986537333725,
+      "cross_evidence_coverage_at_5": 0.1,
+      "retrieval_ms": 129.1130520000349
+    },
+    {
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "query_language": "zh_or_mixed",
+      "questions": 18,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.4074074074074074,
+      "mrr_at_5": 0.1962962962962963,
+      "ndcg_at_5": 0.20703922374180178,
+      "cross_evidence_coverage_at_5": 0.16666666666666666,
+      "retrieval_ms": 129.99219144457027
+    },
+    {
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "query_language": "en",
+      "questions": 17,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.7058823529411765,
+      "mrr_at_5": 0.6176470588235294,
+      "ndcg_at_5": 0.6407523094537866,
+      "cross_evidence_coverage_at_5": 0.0,
+      "retrieval_ms": 128.18219847052686
+    },
+    {
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "query_language": "all",
+      "questions": 35,
+      "zero_bm25_candidates": 4,
+      "recall_at_5": 0.6238095238095238,
+      "mrr_at_5": 0.44142857142857145,
+      "ndcg_at_5": 0.45873227920137805,
+      "cross_evidence_coverage_at_5": 0.2,
+      "retrieval_ms": 181.0934509429249
+    },
+    {
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "query_language": "zh_or_mixed",
+      "questions": 18,
+      "zero_bm25_candidates": 4,
+      "recall_at_5": 0.5462962962962963,
+      "mrr_at_5": 0.31666666666666665,
+      "ndcg_at_5": 0.31845355295891475,
+      "cross_evidence_coverage_at_5": 0.3333333333333333,
+      "retrieval_ms": 182.4798696666221
+    },
+    {
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "query_language": "en",
+      "questions": 17,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.7058823529411765,
+      "mrr_at_5": 0.5735294117647058,
+      "ndcg_at_5": 0.6072626952228097,
+      "cross_evidence_coverage_at_5": 0.0,
+      "retrieval_ms": 179.62547817665728
+    },
+    {
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "query_language": "all",
+      "questions": 35,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.7666666666666667,
+      "mrr_at_5": 0.4880952380952381,
+      "ndcg_at_5": 0.518524141137187,
+      "cross_evidence_coverage_at_5": 0.2,
+      "retrieval_ms": 313.48910122867113
+    },
+    {
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "query_language": "zh_or_mixed",
+      "questions": 18,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.7685185185185185,
+      "mrr_at_5": 0.39166666666666666,
+      "ndcg_at_5": 0.41768655368432656,
+      "cross_evidence_coverage_at_5": 0.3333333333333333,
+      "retrieval_ms": 318.7773216668069
+    },
+    {
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "query_language": "en",
+      "questions": 17,
+      "zero_bm25_candidates": 0,
+      "recall_at_5": 0.7647058823529411,
+      "mrr_at_5": 0.5901960784313726,
+      "ndcg_at_5": 0.6252933513813923,
+      "cross_evidence_coverage_at_5": 0.0,
+      "retrieval_ms": 307.88980900005674
+    }
+  ],
+  "per_question": [
+    {
+      "question_id": 1,
+      "question": "R2R 最初提供了什么基准，环境来自哪里？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "R2R 最初提供了什么基准，环境来自哪里？"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 112.9038290000608,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 1,
+      "question": "R2R 最初提供了什么基准，环境来自哪里？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "R2R 最初提供了什么基准，环境来自哪里？",
+        "R2R benchmark initial Room-to-Room dataset environment Matterport3D simulator",
+        "R2R 基准 初始 环境 Matterport3D 模拟器"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 136.8633359998057,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.23719771276929622
+    },
+    {
+      "question_id": 1,
+      "question": "R2R 最初提供了什么基准，环境来自哪里？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "R2R 最初提供了什么基准，环境来自哪里？"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 196.34515800044028,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 1,
+      "question": "R2R 最初提供了什么基准，环境来自哪里？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "R2R 最初提供了什么基准，环境来自哪里？",
+        "R2R benchmark initial Room-to-Room dataset environment Matterport3D simulator",
+        "R2R 基准 初始 环境 Matterport3D 模拟器"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 353.05248200074857,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.3065735963827292
+    },
+    {
+      "question_id": 2,
+      "question": "How does the Matterport3D simulator expose nearby navigation options to the agent?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "How does the Matterport3D simulator expose nearby navigation options to the agent?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 112.42053399928409,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 2,
+      "question": "How does the Matterport3D simulator expose nearby navigation options to the agent?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "How does the Matterport3D simulator expose nearby navigation options to the agent?",
+        "Matterport3D simulator nearby navigation options agent observation connectivity graph",
+        "Matterport3D 模拟器 邻近 导航 选项 智能体 观测 连通图"
+      ],
+      "bm25_candidates": 122,
+      "retrieval_ms": 139.17696600037743,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 2,
+      "question": "How does the Matterport3D simulator expose nearby navigation options to the agent?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "How does the Matterport3D simulator expose nearby navigation options to the agent?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 191.10611300038727,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 2,
+      "question": "How does the Matterport3D simulator expose nearby navigation options to the agent?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "How does the Matterport3D simulator expose nearby navigation options to the agent?",
+        "Matterport3D simulator nearby navigation options agent observation connectivity graph",
+        "Matterport3D 模拟器 邻近 导航 选项 智能体 观测 连通图"
+      ],
+      "bm25_candidates": 122,
+      "retrieval_ms": 365.48293299983925,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 3,
+      "question": "Speaker-Follower 的 speaker 怎么扩充训练语料？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "Speaker-Follower 的 speaker 怎么扩充训练语料？"
+      ],
+      "bm25_candidates": 41,
+      "retrieval_ms": 101.157661999423,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 3,
+      "question": "Speaker-Follower 的 speaker 怎么扩充训练语料？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "Speaker-Follower 的 speaker 怎么扩充训练语料？",
+        "Speaker-Follower speaker training corpus expansion data augmentation",
+        "Speaker-Follower speaker 训练语料 扩充 数据增强"
+      ],
+      "bm25_candidates": 132,
+      "retrieval_ms": 129.19393199990736,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 3,
+      "question": "Speaker-Follower 的 speaker 怎么扩充训练语料？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "Speaker-Follower 的 speaker 怎么扩充训练语料？"
+      ],
+      "bm25_candidates": 41,
+      "retrieval_ms": 174.15457800052536,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 3,
+      "question": "Speaker-Follower 的 speaker 怎么扩充训练语料？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "Speaker-Follower 的 speaker 怎么扩充训练语料？",
+        "Speaker-Follower speaker training corpus expansion data augmentation",
+        "Speaker-Follower speaker 训练语料 扩充 数据增强"
+      ],
+      "bm25_candidates": 132,
+      "retrieval_ms": 295.2219340004376,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 4,
+      "question": "During pragmatic inference, how does the speaker evaluate candidate action sequences?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "During pragmatic inference, how does the speaker evaluate candidate action sequences?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 100.87343800023518,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 4,
+      "question": "During pragmatic inference, how does the speaker evaluate candidate action sequences?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "During pragmatic inference, how does the speaker evaluate candidate action sequences?",
+        "pragmatic inference speaker evaluation candidate action sequences",
+        "语用推理 说话者 评估 候选 动作 序列"
+      ],
+      "bm25_candidates": 100,
+      "retrieval_ms": 126.41150899980858,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 4,
+      "question": "During pragmatic inference, how does the speaker evaluate candidate action sequences?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "During pragmatic inference, how does the speaker evaluate candidate action sequences?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 174.6906640000816,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 4,
+      "question": "During pragmatic inference, how does the speaker evaluate candidate action sequences?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "During pragmatic inference, how does the speaker evaluate candidate action sequences?",
+        "pragmatic inference speaker evaluation candidate action sequences",
+        "语用推理 说话者 评估 候选 动作 序列"
+      ],
+      "bm25_candidates": 100,
+      "retrieval_ms": 319.0779999995357,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.5
+    },
+    {
+      "question_id": 5,
+      "question": "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 101.51680300077714,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 5,
+      "question": "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？",
+        "environment feature dropout unseen scene simulation path instruction synthesis",
+        "环境特征 丢弃 未见场景 模拟 路径 指令 合成"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 127.13866500052973,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 5,
+      "question": "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 179.82701399978396,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.6131471927654584
+    },
+    {
+      "question_id": 5,
+      "question": "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "哪种方法通过丢弃环境特征模拟没见过的场景，再合成路径和指令？",
+        "environment feature dropout unseen scene simulation path instruction synthesis",
+        "环境特征 丢弃 未见场景 模拟 路径 指令 合成"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 314.88373200045316,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.6131471927654584
+    },
+    {
+      "question_id": 6,
+      "question": "What are the two main ingredients of EnvDrop's augmentation pipeline?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "What are the two main ingredients of EnvDrop's augmentation pipeline?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 101.85932500007766,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 6,
+      "question": "What are the two main ingredients of EnvDrop's augmentation pipeline?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "What are the two main ingredients of EnvDrop's augmentation pipeline?",
+        "EnvDrop augmentation pipeline two main ingredients environment dropout",
+        "EnvDrop 增强 流程 两个 主要 组成部分 环境 dropout"
+      ],
+      "bm25_candidates": 130,
+      "retrieval_ms": 127.12571500014747,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 6,
+      "question": "What are the two main ingredients of EnvDrop's augmentation pipeline?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "What are the two main ingredients of EnvDrop's augmentation pipeline?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 177.16750700037665,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 6,
+      "question": "What are the two main ingredients of EnvDrop's augmentation pipeline?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "What are the two main ingredients of EnvDrop's augmentation pipeline?",
+        "EnvDrop augmentation pipeline two main ingredients environment dropout",
+        "EnvDrop 增强 流程 两个 主要 组成部分 环境 dropout"
+      ],
+      "bm25_candidates": 130,
+      "retrieval_ms": 328.6870460005957,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.23719771276929622
+    },
+    {
+      "question_id": 7,
+      "question": "Beyond the Nav-Graph 把哪些离散导航假设移除了？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "Beyond the Nav-Graph 把哪些离散导航假设移除了？"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 101.15820500050177,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 7,
+      "question": "Beyond the Nav-Graph 把哪些离散导航假设移除了？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "Beyond the Nav-Graph 把哪些离散导航假设移除了？",
+        "Beyond the Nav-Graph discrete navigation assumptions removed continuous navigation",
+        "Beyond the Nav-Graph 离散 导航 假设 移除 连续 导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 126.36877200020535,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 7,
+      "question": "Beyond the Nav-Graph 把哪些离散导航假设移除了？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "Beyond the Nav-Graph 把哪些离散导航假设移除了？"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 172.76517899972532,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 7,
+      "question": "Beyond the Nav-Graph 把哪些离散导航假设移除了？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "Beyond the Nav-Graph 把哪些离散导航假设移除了？",
+        "Beyond the Nav-Graph discrete navigation assumptions removed continuous navigation",
+        "Beyond the Nav-Graph 离散 导航 假设 移除 连续 导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 320.9310109996295,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 8,
+      "question": "How does moving to continuous environments affect absolute navigation performance?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "How does moving to continuous environments affect absolute navigation performance?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 101.60821400040732,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 8,
+      "question": "How does moving to continuous environments affect absolute navigation performance?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "How does moving to continuous environments affect absolute navigation performance?",
+        "continuous environments absolute navigation performance spatial representation robot navigation",
+        "连续环境 绝对导航 性能 空间表征 机器人导航"
+      ],
+      "bm25_candidates": 100,
+      "retrieval_ms": 125.97829399965121,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 8,
+      "question": "How does moving to continuous environments affect absolute navigation performance?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "How does moving to continuous environments affect absolute navigation performance?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 173.4487869998702,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 8,
+      "question": "How does moving to continuous environments affect absolute navigation performance?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "How does moving to continuous environments affect absolute navigation performance?",
+        "continuous environments absolute navigation performance spatial representation robot navigation",
+        "连续环境 绝对导航 性能 空间表征 机器人导航"
+      ],
+      "bm25_candidates": 100,
+      "retrieval_ms": 306.0838669998702,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 9,
+      "question": "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 102.7350270005627,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 9,
+      "question": "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？",
+        "VLN-BERT cross-modal history state partial observability vision-and-language navigation",
+        "VLN-BERT 跨模态 历史状态 部分可观测性 视觉语言导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 130.61722000020382,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 9,
+      "question": "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 183.3273129996087,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 9,
+      "question": "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "VLN-BERT 如何保存跨模态历史状态，应对部分可观测性？",
+        "VLN-BERT cross-modal history state partial observability vision-and-language navigation",
+        "VLN-BERT 跨模态 历史状态 部分可观测性 视觉语言导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 319.6530800005348,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 10,
+      "question": "On which two benchmarks did the recurrent navigation BERT evaluate its method?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "On which two benchmarks did the recurrent navigation BERT evaluate its method?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.40937999919697,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.5
+    },
+    {
+      "question_id": 10,
+      "question": "On which two benchmarks did the recurrent navigation BERT evaluate its method?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "On which two benchmarks did the recurrent navigation BERT evaluate its method?",
+        "recurrent navigation BERT benchmarks evaluation",
+        "循环导航 BERT 基准 评估"
+      ],
+      "bm25_candidates": 136,
+      "retrieval_ms": 131.00332999965758,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 10,
+      "question": "On which two benchmarks did the recurrent navigation BERT evaluate its method?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "On which two benchmarks did the recurrent navigation BERT evaluate its method?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 178.51628200060077,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.43067655807339306
+    },
+    {
+      "question_id": 10,
+      "question": "On which two benchmarks did the recurrent navigation BERT evaluate its method?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "On which two benchmarks did the recurrent navigation BERT evaluate its method?",
+        "recurrent navigation BERT benchmarks evaluation",
+        "循环导航 BERT 基准 评估"
+      ],
+      "bm25_candidates": 136,
+      "retrieval_ms": 301.22590999962995,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 11,
+      "question": "HAMT 怎样把长历史纳入导航决策？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "HAMT 怎样把长历史纳入导航决策？"
+      ],
+      "bm25_candidates": 15,
+      "retrieval_ms": 101.75232699930348,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 11,
+      "question": "HAMT 怎样把长历史纳入导航决策？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "HAMT 怎样把长历史纳入导航决策？",
+        "HAMT long history navigation decision transformer hierarchical memory"
+      ],
+      "bm25_candidates": 65,
+      "retrieval_ms": 115.87045900068915,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.5
+    },
+    {
+      "question_id": 11,
+      "question": "HAMT 怎样把长历史纳入导航决策？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "HAMT 怎样把长历史纳入导航决策？"
+      ],
+      "bm25_candidates": 15,
+      "retrieval_ms": 171.9036459999188,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.43067655807339306
+    },
+    {
+      "question_id": 11,
+      "question": "HAMT 怎样把长历史纳入导航决策？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "HAMT 怎样把长历史纳入导航决策？",
+        "HAMT long history navigation decision transformer hierarchical memory"
+      ],
+      "bm25_candidates": 65,
+      "retrieval_ms": 216.5595980004582,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.43067655807339306
+    },
+    {
+      "question_id": 12,
+      "question": "Which proxy tasks does HAMT use before reinforcement learning?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "Which proxy tasks does HAMT use before reinforcement learning?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 102.14557800009061,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 12,
+      "question": "Which proxy tasks does HAMT use before reinforcement learning?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "Which proxy tasks does HAMT use before reinforcement learning?",
+        "HAMT proxy tasks before reinforcement learning HAMT pretraining",
+        "HAMT 强化学习 前置 代理任务 预训练"
+      ],
+      "bm25_candidates": 115,
+      "retrieval_ms": 128.3783750004659,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 12,
+      "question": "Which proxy tasks does HAMT use before reinforcement learning?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "Which proxy tasks does HAMT use before reinforcement learning?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 176.7531000004965,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 12,
+      "question": "Which proxy tasks does HAMT use before reinforcement learning?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "Which proxy tasks does HAMT use before reinforcement learning?",
+        "HAMT proxy tasks before reinforcement learning HAMT pretraining",
+        "HAMT 强化学习 前置 代理任务 预训练"
+      ],
+      "bm25_candidates": 115,
+      "retrieval_ms": 297.9930740002601,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 13,
+      "question": "DUET 如何结合全局图规划与局部的跨模态理解？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "DUET 如何结合全局图规划与局部的跨模态理解？"
+      ],
+      "bm25_candidates": 10,
+      "retrieval_ms": 100.38408099990193,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 13,
+      "question": "DUET 如何结合全局图规划与局部的跨模态理解？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "DUET 如何结合全局图规划与局部的跨模态理解？",
+        "DUET global graph planning local cross-modal understanding",
+        "DUET 全局图规划 局部跨模态理解"
+      ],
+      "bm25_candidates": 70,
+      "retrieval_ms": 126.5674679998483,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 13,
+      "question": "DUET 如何结合全局图规划与局部的跨模态理解？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "DUET 如何结合全局图规划与局部的跨模态理解？"
+      ],
+      "bm25_candidates": 10,
+      "retrieval_ms": 179.12607200014463,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 13,
+      "question": "DUET 如何结合全局图规划与局部的跨模态理解？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "DUET 如何结合全局图规划与局部的跨模态理解？",
+        "DUET global graph planning local cross-modal understanding",
+        "DUET 全局图规划 局部跨模态理解"
+      ],
+      "bm25_candidates": 70,
+      "retrieval_ms": 303.4173980004198,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 14,
+      "question": "Which goal-oriented VLN benchmarks does DUET improve on?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "Which goal-oriented VLN benchmarks does DUET improve on?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 101.77298899998277,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 14,
+      "question": "Which goal-oriented VLN benchmarks does DUET improve on?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "Which goal-oriented VLN benchmarks does DUET improve on?",
+        "DUET goal-oriented VLN benchmarks improved performance",
+        "DUET 目标导向 VLN 基准 性能提升"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 128.107880999778,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 14,
+      "question": "Which goal-oriented VLN benchmarks does DUET improve on?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "Which goal-oriented VLN benchmarks does DUET improve on?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 174.3773880007211,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 14,
+      "question": "Which goal-oriented VLN benchmarks does DUET improve on?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "Which goal-oriented VLN benchmarks does DUET improve on?",
+        "DUET goal-oriented VLN benchmarks improved performance",
+        "DUET 目标导向 VLN 基准 性能提升"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 307.0253389996651,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 15,
+      "question": "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 104.620325999349,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 15,
+      "question": "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？",
+        "discrete action agent continuous environment reachable position prediction transfer",
+        "离散动作 代理 连续环境 可达位置 预测 迁移"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 138.6439360003351,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.5
+    },
+    {
+      "question_id": 15,
+      "question": "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 189.00581700017938,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 15,
+      "question": "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "哪项方法把离散动作代理迁移到连续环境，通过预测可达位置连接两者？",
+        "discrete action agent continuous environment reachable position prediction transfer",
+        "离散动作 代理 连续环境 可达位置 预测 迁移"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 331.4965839999786,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 16,
+      "question": "How is the candidate waypoint predictor trained using Matterport3D?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "How is the candidate waypoint predictor trained using Matterport3D?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 103.01878300015233,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 16,
+      "question": "How is the candidate waypoint predictor trained using Matterport3D?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "How is the candidate waypoint predictor trained using Matterport3D?",
+        "Matterport3D candidate waypoint predictor training",
+        "Matterport3D 候选航点 预测器 训练"
+      ],
+      "bm25_candidates": 122,
+      "retrieval_ms": 127.99375299982785,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 16,
+      "question": "How is the candidate waypoint predictor trained using Matterport3D?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "How is the candidate waypoint predictor trained using Matterport3D?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 180.68431800020335,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 16,
+      "question": "How is the candidate waypoint predictor trained using Matterport3D?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "How is the candidate waypoint predictor trained using Matterport3D?",
+        "Matterport3D candidate waypoint predictor training",
+        "Matterport3D 候选航点 预测器 训练"
+      ],
+      "bm25_candidates": 122,
+      "retrieval_ms": 307.9913209994629,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 17,
+      "question": "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？"
+      ],
+      "bm25_candidates": 6,
+      "retrieval_ms": 101.36440599944763,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 17,
+      "question": "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？",
+        "ScaleVLN scene libraries synthetic instruction trajectory pairs",
+        "ScaleVLN 场景库 合成 指令 轨迹 对"
+      ],
+      "bm25_candidates": 62,
+      "retrieval_ms": 126.86932700034959,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 17,
+      "question": "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？"
+      ],
+      "bm25_candidates": 6,
+      "retrieval_ms": 179.50402199949167,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 17,
+      "question": "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "ScaleVLN 使用哪些场景库，合成了多少指令与轨迹对？",
+        "ScaleVLN scene libraries synthetic instruction trajectory pairs",
+        "ScaleVLN 场景库 合成 指令 轨迹 对"
+      ],
+      "bm25_candidates": 62,
+      "retrieval_ms": 316.4314440000453,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 18,
+      "question": "What seen versus unseen generalization gap is reported by ScaleVLN?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "What seen versus unseen generalization gap is reported by ScaleVLN?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.1695140002048,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 18,
+      "question": "What seen versus unseen generalization gap is reported by ScaleVLN?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "What seen versus unseen generalization gap is reported by ScaleVLN?",
+        "ScaleVLN seen unseen generalization gap vision-and-language navigation",
+        "ScaleVLN 已见 未见 泛化差距 视觉语言导航"
+      ],
+      "bm25_candidates": 106,
+      "retrieval_ms": 128.5330779992364,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 18,
+      "question": "What seen versus unseen generalization gap is reported by ScaleVLN?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "What seen versus unseen generalization gap is reported by ScaleVLN?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 179.2907290000585,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 18,
+      "question": "What seen versus unseen generalization gap is reported by ScaleVLN?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "What seen versus unseen generalization gap is reported by ScaleVLN?",
+        "ScaleVLN seen unseen generalization gap vision-and-language navigation",
+        "ScaleVLN 已见 未见 泛化差距 视觉语言导航"
+      ],
+      "bm25_candidates": 106,
+      "retrieval_ms": 317.181385999902,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 19,
+      "question": "哪种方法把全景图转换成文字，再让语言模型选动作？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "哪种方法把全景图转换成文字，再让语言模型选动作？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 103.03321199990023,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 19,
+      "question": "哪种方法把全景图转换成文字，再让语言模型选动作？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "哪种方法把全景图转换成文字，再让语言模型选动作？",
+        "panoramic image to text description language model action selection embodied navigation",
+        "全景图 转文字 语言模型 动作选择 具身导航"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 130.7487530002618,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 19,
+      "question": "哪种方法把全景图转换成文字，再让语言模型选动作？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "哪种方法把全景图转换成文字，再让语言模型选动作？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 181.0445239998444,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.2640681225725909
+    },
+    {
+      "question_id": 19,
+      "question": "哪种方法把全景图转换成文字，再让语言模型选动作？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "哪种方法把全景图转换成文字，再让语言模型选动作？",
+        "panoramic image to text description language model action selection embodied navigation",
+        "全景图 转文字 语言模型 动作选择 具身导航"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 317.08128599984775,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 20,
+      "question": "How few expert trajectories were used in LangNav's low-data evaluation?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "How few expert trajectories were used in LangNav's low-data evaluation?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.23496600014914,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 20,
+      "question": "How few expert trajectories were used in LangNav's low-data evaluation?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "How few expert trajectories were used in LangNav's low-data evaluation?",
+        "LangNav low-data evaluation few expert trajectories navigation",
+        "LangNav 低数据 评估 少量 专家 轨迹 导航"
+      ],
+      "bm25_candidates": 124,
+      "retrieval_ms": 130.9184430001551,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 20,
+      "question": "How few expert trajectories were used in LangNav's low-data evaluation?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "How few expert trajectories were used in LangNav's low-data evaluation?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 181.04252200009796,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 20,
+      "question": "How few expert trajectories were used in LangNav's low-data evaluation?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "How few expert trajectories were used in LangNav's low-data evaluation?",
+        "LangNav low-data evaluation few expert trajectories navigation",
+        "LangNav 低数据 评估 少量 专家 轨迹 导航"
+      ],
+      "bm25_candidates": 124,
+      "retrieval_ms": 312.1465760004867,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 21,
+      "question": "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？"
+      ],
+      "bm25_candidates": 8,
+      "retrieval_ms": 104.48314499990374,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 21,
+      "question": "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？",
+        "RAM retrieval-augmented multimodal LLM rewrite observation instruction without new simulated scenarios",
+        "RAM 检索增强 多模态大模型 改写 观察 指令 不依赖 新模拟场景"
+      ],
+      "bm25_candidates": 66,
+      "retrieval_ms": 130.83899399953225,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 21,
+      "question": "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？"
+      ],
+      "bm25_candidates": 8,
+      "retrieval_ms": 178.80310300006386,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 21,
+      "question": "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "RAM 如何在不依赖新模拟场景的情况下同时改写观察和指令？",
+        "RAM retrieval-augmented multimodal LLM rewrite observation instruction without new simulated scenarios",
+        "RAM 检索增强 多模态大模型 改写 观察 指令 不依赖 新模拟场景"
+      ],
+      "bm25_candidates": 66,
+      "retrieval_ms": 342.612647000351,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 22,
+      "question": "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 112.03501700038032,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 22,
+      "question": "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?",
+        "Observation-Contrast Instruction Rewriting instruction alignment new observations",
+        "观察对比 指令重写 指令对齐 新观察"
+      ],
+      "bm25_candidates": 100,
+      "retrieval_ms": 130.5379579998771,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 22,
+      "question": "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 184.5161339997503,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 22,
+      "question": "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "How does Observation-Contrast Instruction Rewriting keep instructions aligned with new observations?",
+        "Observation-Contrast Instruction Rewriting instruction alignment new observations",
+        "观察对比 指令重写 指令对齐 新观察"
+      ],
+      "bm25_candidates": 100,
+      "retrieval_ms": 333.2448090004618,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 23,
+      "question": "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？"
+      ],
+      "bm25_candidates": 7,
+      "retrieval_ms": 104.40186300002097,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 23,
+      "question": "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？",
+        "FCA-NIG object landmarks sub-instructions trajectory segments association",
+        "FCA-NIG 物体地标 子指令 轨迹片段 关联"
+      ],
+      "bm25_candidates": 64,
+      "retrieval_ms": 129.92092999957094,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 23,
+      "question": "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？"
+      ],
+      "bm25_candidates": 7,
+      "retrieval_ms": 185.47333199967397,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 23,
+      "question": "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "FCA-NIG 如何把物体地标及子指令与轨迹片段关联？",
+        "FCA-NIG object landmarks sub-instructions trajectory segments association",
+        "FCA-NIG 物体地标 子指令 轨迹片段 关联"
+      ],
+      "bm25_candidates": 64,
+      "retrieval_ms": 324.71238800007995,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 24,
+      "question": "Which VLN agents benefit from training on FCA-R2R?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "Which VLN agents benefit from training on FCA-R2R?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.73513099987031,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 24,
+      "question": "Which VLN agents benefit from training on FCA-R2R?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "Which VLN agents benefit from training on FCA-R2R?",
+        "VLN agents FCA-R2R training benefits vision-and-language navigation",
+        "VLN 智能体 FCA-R2R 训练 受益 视觉语言导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 128.34700100029295,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 24,
+      "question": "Which VLN agents benefit from training on FCA-R2R?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "Which VLN agents benefit from training on FCA-R2R?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 181.54293400039023,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 24,
+      "question": "Which VLN agents benefit from training on FCA-R2R?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "Which VLN agents benefit from training on FCA-R2R?",
+        "VLN agents FCA-R2R training benefits vision-and-language navigation",
+        "VLN 智能体 FCA-R2R 训练 受益 视觉语言导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 329.24506700055645,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 25,
+      "question": "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 105.15205699994112,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 25,
+      "question": "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？",
+        "contrastive learning teacher student training navigation model camera viewpoint adaptation",
+        "对比学习 教师学生 训练 导航模型 相机视角 适应"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 132.83828500061645,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.3065735963827292
+    },
+    {
+      "question_id": 25,
+      "question": "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？"
+      ],
+      "bm25_candidates": 0,
+      "retrieval_ms": 184.91079500017804,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "question_id": 25,
+      "question": "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "哪篇用对比学习和教师学生训练，让导航模型适应不同相机视角？",
+        "contrastive learning teacher student training navigation model camera viewpoint adaptation",
+        "对比学习 教师学生 训练 导航模型 相机视角 适应"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 324.2976190003901,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.23719771276929622
+    },
+    {
+      "question_id": 26,
+      "question": "What camera variations does V2-VLNCE introduce?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "What camera variations does V2-VLNCE introduce?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.70488200007821,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 26,
+      "question": "What camera variations does V2-VLNCE introduce?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "What camera variations does V2-VLNCE introduce?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.20598499968037,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 26,
+      "question": "What camera variations does V2-VLNCE introduce?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "What camera variations does V2-VLNCE introduce?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 175.6584249997104,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 26,
+      "question": "What camera variations does V2-VLNCE introduce?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "What camera variations does V2-VLNCE introduce?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 176.6119379999509,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 27,
+      "question": "HCSG 如何结合对人体的几何预测和活动语义？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "HCSG 如何结合对人体的几何预测和活动语义？"
+      ],
+      "bm25_candidates": 30,
+      "retrieval_ms": 105.0261499995031,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 27,
+      "question": "HCSG 如何结合对人体的几何预测和活动语义？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "HCSG 如何结合对人体的几何预测和活动语义？",
+        "HCSG human geometry prediction activity semantics integration",
+        "HCSG 人体 几何 预测 活动 语义 结合"
+      ],
+      "bm25_candidates": 110,
+      "retrieval_ms": 131.66425500003243,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "question_id": 27,
+      "question": "HCSG 如何结合对人体的几何预测和活动语义？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "HCSG 如何结合对人体的几何预测和活动语义？"
+      ],
+      "bm25_candidates": 30,
+      "retrieval_ms": 177.39941399941017,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.43067655807339306
+    },
+    {
+      "question_id": 27,
+      "question": "HCSG 如何结合对人体的几何预测和活动语义？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "HCSG 如何结合对人体的几何预测和活动语义？",
+        "HCSG human geometry prediction activity semantics integration",
+        "HCSG 人体 几何 预测 活动 语义 结合"
+      ],
+      "bm25_candidates": 110,
+      "retrieval_ms": 302.87864500041906,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.5
+    },
+    {
+      "question_id": 28,
+      "question": "What success and collision rate changes does HCSG report?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "What success and collision rate changes does HCSG report?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.25614999985555,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 28,
+      "question": "What success and collision rate changes does HCSG report?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "What success and collision rate changes does HCSG report?",
+        "HCSG success rate collision rate changes",
+        "HCSG 成功率 碰撞率 变化"
+      ],
+      "bm25_candidates": 130,
+      "retrieval_ms": 127.25145199965482,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 28,
+      "question": "What success and collision rate changes does HCSG report?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "What success and collision rate changes does HCSG report?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 173.53506299969013,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 28,
+      "question": "What success and collision rate changes does HCSG report?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "What success and collision rate changes does HCSG report?",
+        "HCSG success rate collision rate changes",
+        "HCSG 成功率 碰撞率 变化"
+      ],
+      "bm25_candidates": 130,
+      "retrieval_ms": 263.58008999977756,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 29,
+      "question": "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？"
+      ],
+      "bm25_candidates": 30,
+      "retrieval_ms": 105.41588399973989,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.43067655807339306
+    },
+    {
+      "question_id": 29,
+      "question": "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？",
+        "HumanWay human-centric candidate navigation points generation trajectory planning",
+        "HumanWay 以人为中心 候选导航点 生成 轨迹规划"
+      ],
+      "bm25_candidates": 110,
+      "retrieval_ms": 131.76800899964292,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.5
+    },
+    {
+      "question_id": 29,
+      "question": "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？"
+      ],
+      "bm25_candidates": 30,
+      "retrieval_ms": 186.45495400051004,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 29,
+      "question": "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "HumanWay 中谁生成以人为中心的候选导航点，谁负责轨迹规划？",
+        "HumanWay human-centric candidate navigation points generation trajectory planning",
+        "HumanWay 以人为中心 候选导航点 生成 轨迹规划"
+      ],
+      "bm25_candidates": 110,
+      "retrieval_ms": 329.34308999938366,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 30,
+      "question": "What improvements in success and collisions does HumanWay report on HA-VLNCE?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "What improvements in success and collisions does HumanWay report on HA-VLNCE?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 103.69678200004273,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6309297535714575
+    },
+    {
+      "question_id": 30,
+      "question": "What improvements in success and collisions does HumanWay report on HA-VLNCE?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "What improvements in success and collisions does HumanWay report on HA-VLNCE?",
+        "HumanWay HA-VLNCE success rate collision rate improvements",
+        "HumanWay HA-VLNCE 成功率 碰撞率 改进"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 131.80784999985917,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 30,
+      "question": "What improvements in success and collisions does HumanWay report on HA-VLNCE?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "What improvements in success and collisions does HumanWay report on HA-VLNCE?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 184.36515499979578,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 30,
+      "question": "What improvements in success and collisions does HumanWay report on HA-VLNCE?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "What improvements in success and collisions does HumanWay report on HA-VLNCE?",
+        "HumanWay HA-VLNCE success rate collision rate improvements",
+        "HumanWay HA-VLNCE 成功率 碰撞率 改进"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 321.59451300049113,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    {
+      "question_id": 31,
+      "question": "比较 RecBERT 和 HAMT 对导航历史的表示方式。",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "比较 RecBERT 和 HAMT 对导航历史的表示方式。"
+      ],
+      "bm25_candidates": 15,
+      "retrieval_ms": 106.20764000032068,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 31,
+      "question": "比较 RecBERT 和 HAMT 对导航历史的表示方式。",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "比较 RecBERT 和 HAMT 对导航历史的表示方式。",
+        "RecBERT HAMT navigation history representation comparison",
+        "RecBERT HAMT 导航历史 表示 比较"
+      ],
+      "bm25_candidates": 80,
+      "retrieval_ms": 130.33581400031835,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 31,
+      "question": "比较 RecBERT 和 HAMT 对导航历史的表示方式。",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "比较 RecBERT 和 HAMT 对导航历史的表示方式。"
+      ],
+      "bm25_candidates": 15,
+      "retrieval_ms": 181.8167989995345,
+      "recall_at_5": 0.5,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.38685280723454163,
+      "cross_evidence_coverage_at_5": 0.5
+    },
+    {
+      "question_id": 31,
+      "question": "比较 RecBERT 和 HAMT 对导航历史的表示方式。",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "比较 RecBERT 和 HAMT 对导航历史的表示方式。",
+        "RecBERT HAMT navigation history representation comparison",
+        "RecBERT HAMT 导航历史 表示 比较"
+      ],
+      "bm25_candidates": 80,
+      "retrieval_ms": 313.0690879997928,
+      "recall_at_5": 0.5,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.38685280723454163,
+      "cross_evidence_coverage_at_5": 0.5
+    },
+    {
+      "question_id": 32,
+      "question": "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 106.23789399960515,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 32,
+      "question": "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?",
+        "Speaker-Follower EnvDrop synthetic navigation supervision differences",
+        "Speaker-Follower EnvDrop 合成 导航 监督 差异"
+      ],
+      "bm25_candidates": 146,
+      "retrieval_ms": 132.43976600006135,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 32,
+      "question": "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 187.854972000423,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 32,
+      "question": "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "How do Speaker-Follower and EnvDrop differ in creating synthetic navigation supervision?",
+        "Speaker-Follower EnvDrop synthetic navigation supervision differences",
+        "Speaker-Follower EnvDrop 合成 导航 监督 差异"
+      ],
+      "bm25_candidates": 146,
+      "retrieval_ms": 338.70708199992805,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 33,
+      "question": "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 106.2275080003019,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 33,
+      "question": "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。",
+        "Beyond the Nav-Graph continuous action candidate waypoint discrete continuous gap navigation",
+        "Beyond the Nav-Graph 连续动作 候选航点 离散 连续 差距 导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 132.20471300064673,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 33,
+      "question": "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 197.58167399959348,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 33,
+      "question": "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "对比 Beyond the Nav-Graph 的连续动作设定和候选航点方法如何弥合离散到连续的差距。",
+        "Beyond the Nav-Graph continuous action candidate waypoint discrete continuous gap navigation",
+        "Beyond the Nav-Graph 连续动作 候选航点 离散 连续 差距 导航"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 384.705846999168,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 34,
+      "question": "Compare the data sources and generation procedures of ScaleVLN and RAM.",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "Compare the data sources and generation procedures of ScaleVLN and RAM."
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 104.0857039997718,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 34,
+      "question": "Compare the data sources and generation procedures of ScaleVLN and RAM.",
+      "query_language": "en",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "Compare the data sources and generation procedures of ScaleVLN and RAM.",
+        "ScaleVLN RAM data sources generation procedures comparison",
+        "ScaleVLN RAM 数据来源 生成过程 比较"
+      ],
+      "bm25_candidates": 114,
+      "retrieval_ms": 130.88001800042548,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 34,
+      "question": "Compare the data sources and generation procedures of ScaleVLN and RAM.",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "Compare the data sources and generation procedures of ScaleVLN and RAM."
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 179.08303600052022,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 34,
+      "question": "Compare the data sources and generation procedures of ScaleVLN and RAM.",
+      "query_language": "en",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "Compare the data sources and generation procedures of ScaleVLN and RAM.",
+        "ScaleVLN RAM data sources generation procedures comparison",
+        "ScaleVLN RAM 数据来源 生成过程 比较"
+      ],
+      "bm25_candidates": 114,
+      "retrieval_ms": 308.247802000551,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 35,
+      "question": "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": false,
+      "queries": [
+        "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 103.92484400017565,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0,
+      "ndcg_at_5": 0.0,
+      "cross_evidence_coverage_at_5": 0.0
+    },
+    {
+      "question_id": 35,
+      "question": "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。",
+      "query_language": "zh_or_mixed",
+      "mode": "bm25",
+      "expansion_enabled": true,
+      "queries": [
+        "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。",
+        "HCSG HumanWay human semantics future motion navigation comparison",
+        "HCSG HumanWay 人体语义 未来运动 导航 对比"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 131.40657799976907,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.2960819109658652,
+      "cross_evidence_coverage_at_5": 0.5
+    },
+    {
+      "question_id": 35,
+      "question": "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": false,
+      "queries": [
+        "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。"
+      ],
+      "bm25_candidates": 50,
+      "retrieval_ms": 185.19426000057138,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.20210734650054757,
+      "cross_evidence_coverage_at_5": 0.5
+    },
+    {
+      "question_id": 35,
+      "question": "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。",
+      "query_language": "zh_or_mixed",
+      "mode": "hybrid",
+      "expansion_enabled": true,
+      "queries": [
+        "对比 HCSG 和 HumanWay 如何将人体语义与未来运动结合用于导航。",
+        "HCSG HumanWay human semantics future motion navigation comparison",
+        "HCSG HumanWay 人体语义 未来运动 导航 对比"
+      ],
+      "bm25_candidates": 150,
+      "retrieval_ms": 327.64391700038686,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.23463936301137822,
+      "cross_evidence_coverage_at_5": 0.5
+    }
+  ]
+}

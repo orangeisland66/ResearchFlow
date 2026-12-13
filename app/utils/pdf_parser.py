@@ -3,12 +3,31 @@
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
 import pymupdf
 
 from app.core.exceptions import AppError
 
-PARSER_VERSION = "columns-v2"
+PARSER_VERSION = "columns-v3"
+
+
+class TextLine(NamedTuple):
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+    block_id: int
+    text: str
+    font_size: float
+    bold_ratio: float
+
+
+@dataclass(frozen=True)
+class OutlineEntry:
+    level: int
+    title: str
+    y: float | None
 
 
 @dataclass
@@ -16,6 +35,9 @@ class Page:
     number: int
     text: str
     warnings: list[str] = field(default_factory=list)
+    blocks: list[list[TextLine]] = field(default_factory=list)
+    bounds: tuple[float, float] | None = None
+    outline: list[OutlineEntry] = field(default_factory=list)
 
 
 def _join_lines(lines: list[str]) -> str:
@@ -38,28 +60,36 @@ def _join_lines(lines: list[str]) -> str:
 
 def _read_region(lines):
     """同一栏内按位置读取，同一 PDF 文本块的连续行合并。"""
-    paragraphs, current, block_id = [], [], None
-    for item in sorted(lines, key=lambda item: (round(item[1], 1), item[0])):
-        if item[4] != block_id and current:
-            paragraphs.append(_join_lines(current))
-            current = []
-        current.append(item[5])
-        block_id = item[4]
-    if current:
-        paragraphs.append(_join_lines(current))
-    return "\n\n".join(p for p in paragraphs if p)
+    blocks = []
+    for line in sorted(lines, key=lambda item: (round(item.y0, 1), item.x0)):
+        if not blocks or line.block_id != blocks[-1][-1].block_id:
+            blocks.append([])
+        blocks[-1].append(line)
+    return blocks
 
 
-def extract_page(page) -> str:
+def block_text(block):
+    return _join_lines([line.text for line in block])
+
+
+def extract_blocks(page) -> list[list[TextLine]]:
     # 用 line bbox 而非 block bbox：有些 PDF 的一个 block 横跨左右两栏。
     lines = []
     for block_id, block in enumerate(page.get_text("dict", flags=pymupdf.TEXTFLAGS_TEXT)["blocks"]):
         for line in block.get("lines", []):
+            spans = [span for span in line["spans"] if span["text"].strip()]
             text = "".join(span["text"] for span in line["spans"]).strip()
             if text:
-                lines.append((*line["bbox"], block_id, text))
+                total = sum(len(span["text"].strip()) for span in spans)
+                bold = sum(
+                    len(span["text"].strip())
+                    for span in spans
+                    if span["flags"] & pymupdf.TEXT_FONT_BOLD
+                )
+                size = sum(span["size"] * len(span["text"].strip()) for span in spans) / total
+                lines.append(TextLine(*line["bbox"], block_id, text, size, bold / total))
     if not lines:
-        return ""
+        return []
     width = page.rect.width
     candidates = []
     for fraction in (0.4, 0.45, 0.475, 0.5, 0.525, 0.55, 0.6):
@@ -81,11 +111,16 @@ def extract_page(page) -> str:
         for column in (left, right):
             before = [line for line in column if (line[1] + line[3]) / 2 < barrier[1]]
             if before:
-                pieces.append(_read_region(before))
+                pieces.extend(_read_region(before))
                 column[:] = [line for line in column if line not in before]
-        pieces.append(barrier[5])
-    pieces.extend(_read_region(column) for column in (left, right) if column)
-    return "\n\n".join(pieces).strip()
+        pieces.append([barrier])
+    for column in (left, right):
+        pieces.extend(_read_region(column))
+    return pieces
+
+
+def extract_page(page) -> str:
+    return "\n\n".join(filter(None, map(block_text, extract_blocks(page))))
 
 
 def parse_pdf(path: str, max_pages=500) -> list[Page]:
@@ -96,14 +131,35 @@ def parse_pdf(path: str, max_pages=500) -> list[Page]:
                 raise AppError(422, "只支持未加密的 PDF")
             if len(document) > max_pages:
                 raise AppError(422, f"PDF 超过 {max_pages} 页限制")
+            outline = {}
+            try:
+                for level, title, number, destination in document.get_toc(simple=False):
+                    point = destination.get("to")
+                    if number > 0 and title.strip():
+                        outline.setdefault(number, []).append(
+                            OutlineEntry(level, title, point.y if point is not None else None)
+                        )
+            except (RuntimeError, ValueError):
+                # 损坏的目录不影响正文解析。
+                outline.clear()
             pages = []
             for index, page in enumerate(document):
-                text = extract_page(page)
+                blocks = extract_blocks(page)
+                text = "\n\n".join(filter(None, map(block_text, blocks)))
                 warnings = []
                 if any(unicodedata.category(char) == "Co" or char == "\ufffd" for char in text):
                     warnings.append("部分 PDF 字形缺少可靠字符映射，数学符号请结合原文核验")
                 if text:
-                    pages.append(Page(index + 1, text, warnings))
+                    pages.append(
+                        Page(
+                            index + 1,
+                            text,
+                            warnings,
+                            blocks,
+                            (page.rect.y0, page.rect.y1),
+                            outline.get(index + 1, []),
+                        )
+                    )
     except (pymupdf.FileDataError, RuntimeError, ValueError) as exc:
         raise AppError(422, "PDF 内容损坏或无法解析") from exc
     if not pages:
